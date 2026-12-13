@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: AGPL-3.0-or-later
+  Copyright (C) 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
+  Repository: https://github.com/amurlaniakea/kora-amurlaniakea
+-->
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kora-Amurlaniakea — Campamento Base en la Montaña de la Ciencia</title>
+  <meta name="description" content="Portal docente y catálogo maestro verídico de los 100 repositorios open-source de Pedro Sordo Martínez (amurlaniakea / MagoPredator SPAIN). Licencia AGPL-3.0-or-later.">
+  <style>
+    :root {
+      --bg-primary: #060b14;
+      --bg-secondary: #0d1525;
+      --bg-card: rgba(15, 24, 42, 0.88);
+      --bg-card-hover: rgba(22, 35, 60, 0.96);
+      --bg-glass: rgba(8, 14, 26, 0.86);
+      --text-primary: #eaf0f9;
+      --text-secondary: #9fb2ce;
+      --text-muted: #657c9e;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #a855f7;
+      --accent-rose: #f43f5e;
+      --accent-indigo: #818cf8;
+      --border-subtle: rgba(56, 189, 248, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --shadow-glow: 0 12px 32px -8px rgba(56, 189, 248, 0.22);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f3f6fb;
+      --bg-secondary: #e6edf7;
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --bg-card-hover: #ffffff;
+      --bg-glass: rgba(248, 250, 252, 0.92);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-purple: #7e22ce;
+      --accent-rose: #e11d48;
+      --accent-indigo: #4f46e5;
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.36);
+      --shadow-glow: 0 12px 28px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.58;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(56, 189, 248, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.07), transparent 40%);
+    }
+
+    /* Lema Superior */
+    .motto-bar {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.16), rgba(16, 185, 129, 0.14));
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: center;
+      padding: 0.45rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+    }
+
+    /* Barra de Navegación */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.72rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+      display: grid;
+      place-items: center;
+      color: #03101a;
+      font-weight: 850;
+      font-family: var(--font-mono);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 850;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 0.73rem;
+      font-family: var(--font-mono);
+      color: var(--accent-cyan);
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-jump {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 650;
+      padding: 0.38rem 0.72rem;
+      border-radius: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-jump:hover {
+      background: var(--bg-secondary);
+      color: var(--accent-cyan);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.6rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-cyan);
+      color: #04111e;
+    }
+
+    .icon-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.4rem 0.72rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Hero + Mapa Topográfico 2D */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.22fr;
+      gap: 1.5rem;
+      align-items: stretch;
+      margin-bottom: 2.25rem;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-weight: 850;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.3rem;
+    }
+
+    @media (max-width: 540px) {
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.72rem;
+    }
+
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 1.22rem;
+      font-weight: 850;
+      color: var(--accent-cyan);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-top: 0.15rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), #0ea5e9);
+      color: #03101c;
+      font-weight: 750;
+      font-size: 0.85rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 11px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-weight: 650;
+      font-size: 0.85rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 11px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      transition: background 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+    }
+
+    /* Canvas Topográfico */
+    .canvas-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .canvas-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 365px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 88%, rgba(56, 189, 248, 0.14), rgba(5, 9, 17, 0.96));
+      border: 1px solid var(--border-subtle);
+    }
+
+    [data-theme="light"] .canvas-wrapper {
+      background: radial-gradient(circle at 50% 88%, rgba(2, 132, 199, 0.14), rgba(226, 232, 240, 0.95));
+    }
+
+    canvas#koraCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+
+    .canvas-telemetry {
+      margin-top: 0.6rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Tarjetas de Resumen por Disciplina */
+    .disciplines-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .disc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 0.95rem;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-primary);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .disc-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .disc-card.active {
+      border-color: var(--accent-cyan);
+      box-shadow: var(--shadow-glow);
+      background: var(--bg-card-hover);
+    }
+
+    .disc-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .disc-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .disc-count {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .disc-name {
+      font-size: 0.88rem;
+      font-weight: 750;
+      line-height: 1.25;
+    }
+
+    /* Encabezados de Sección */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.55rem;
+      font-weight: 850;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      max-width: 820px;
+    }
+
+    /* Barra de Controles y Filtros */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 1rem;
+      border-radius: 15px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .pill-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .pill-btn.active {
+      background: var(--accent-cyan);
+      color: #04111d;
+      border-color: var(--accent-cyan);
+      font-weight: 750;
+    }
+
+    .right-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .sort-select {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 360px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.52rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Grid de Repositorios Verídicos */
+    .repos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .repo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .repo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .domain-badge {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 750;
+      padding: 0.22rem 0.54rem;
+      border-radius: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .dom-physics { background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); border: 1px solid rgba(56, 189, 248, 0.34); }
+    .dom-biomed { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.34); }
+    .dom-math { background: rgba(168, 85, 247, 0.16); color: var(--accent-purple); border: 1px solid rgba(168, 85, 247, 0.34); }
+    .dom-cosmos { background: rgba(129, 140, 248, 0.16); color: var(--accent-indigo); border: 1px solid rgba(129, 140, 248, 0.34); }
+    .dom-security { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.34); }
+    .dom-harmonic { background: rgba(245, 158, 11, 0.16); color: var(--accent-amber); border: 1px solid rgba(245, 158, 11, 0.34); }
+
+    .deploy-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.18rem 0.48rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+    }
+
+    .deploy-pages {
+      color: var(--accent-emerald);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .deploy-doi {
+      color: var(--accent-amber);
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+
+    .deploy-ext {
+      color: var(--accent-indigo);
+      border-color: rgba(129, 140, 248, 0.38);
+    }
+
+    .repo-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .repo-title {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .repo-date {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .repo-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+      flex-grow: 1;
+    }
+
+    .topics-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .topic-chip {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 0.14rem 0.44rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topic-chip:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .card-actions.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .card-btn {
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.5rem 0.6rem;
+      border-radius: 9px;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.18s ease;
+    }
+
+    .card-btn-demo {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-cyan);
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+
+    .card-btn-demo:hover {
+      background: var(--accent-cyan);
+      color: #04111d;
+    }
+
+    .card-btn-doi {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber);
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+
+    .card-btn-doi:hover {
+      background: var(--accent-amber);
+      color: #04111d;
+    }
+
+    .card-btn-code {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .card-btn-code:hover {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    /* Matriz Tabular de Auditoría GitHub */
+    .matrix-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+      overflow-x: auto;
+    }
+
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 1rem;
+    }
+
+    table.audit-table th,
+    table.audit-table td {
+      padding: 0.62rem 0.72rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    table.audit-table th {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+    }
+
+    table.audit-table tr:hover td {
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    .table-repo-link {
+      font-family: var(--font-mono);
+      font-weight: 750;
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    .table-repo-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      padding: 2rem 1.25rem;
+    }
+
+    .footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .signature-link {
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-weight: 850;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    [data-theme="light"] .signature-link {
+      background: #0f172a;
+    }
+
+    .sig-mago { color: #10b981; }
+    .sig-spain { color: #ef4444; }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Lema Institucional -->
+  <div class="motto-bar" data-i18n="motto">
+    «Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»
+  </div>
+
+  <!-- Barra de Navegación -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <div class="brand-icon">KΔ</div>
+        <div class="brand-text">
+          <h1>Kora-Amurlaniakea</h1>
+          <span data-i18n="subtitle">Campamento Base en la Montaña de la Ciencia</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#catalog" class="nav-jump" data-i18n="navCatalog">Catálogo (100 Repos)</a>
+        <a href="#audit-matrix" class="nav-jump" data-i18n="navMatrix">Índice Completo GitHub</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="lang-group" role="group" aria-label="Selector de idioma">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        </div>
+
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Cambiar tema visual">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel" data-i18n="themeLight">Modo Claro</span>
+        </button>
+
+        <label class="icon-btn" title="Cargar repos_reales.json actualizado desde disco">
+          <span>📂 JSON</span>
+          <input type="file" id="jsonUploadInput" accept=".json,application/json" style="display: none;">
+        </label>
+
+        <a href="https://github.com/amurlaniakea?tab=repositories" target="_blank" rel="noopener noreferrer" class="icon-btn">
+          GitHub (100) ↗
+        </a>
+        <a href="https://dev.to/magopredator" target="_blank" rel="noopener noreferrer" class="icon-btn">
+          Dev.to ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Mapa Topográfico 2D -->
+    <section class="hero-grid">
+      <div class="hero-panel">
+        <div>
+          <div class="kicker" data-i18n="heroKicker">AGPL-3.0-or-later · Ciencia Verificable · 100 % Auténtico</div>
+          <h2 class="hero-title" data-i18n-html="heroTitle">
+            Campamento Base en la <span>Montaña de la Ciencia</span>
+          </h2>
+          <p class="hero-desc" data-i18n="heroDesc">
+            Índice maestro verídico de los 100 repositorios open-source creados por Pedro Sordo Martínez (amurlaniakea / MagoPredator SPAIN). Explora simuladores científicos interactivos en GitHub Pages, aplicaciones astrofísicas en Streamlit, arquitectura de defensa para agentes IA, motores de química cuántica y publicaciones con DOI en Zenodo y arXiv.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-num" id="statTotalRepos">100</div>
+              <div class="stat-label" data-i18n="statRepos">Repositorios Reales</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="statLiveDemos">46</div>
+              <div class="stat-label" data-i18n="statDemos">Pages / Apps / DOI</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">6</div>
+              <div class="stat-label" data-i18n="statPeaks">Cumbres Disciplinares</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">ES·EN·FR</div>
+              <div class="stat-label" data-i18n="statLangs">Portal Trilingüe</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-primary" data-i18n="btnExplore">Explorar los 100 Repositorios ↓</a>
+          <a href="https://dev.to/magopredator/base-camp-for-the-scientific-mountain-campamento-base-en-la-montana-de-la-ciencia-3ij8" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-i18n="btnArticle">
+            Artículo Campamento Base (Dev.to) ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Canvas 2D Topográfico de las 6 Cumbres Reales -->
+      <div class="canvas-panel">
+        <div class="canvas-header">
+          <span data-i18n="canvasTitle">MAPA TOPOGRÁFICO · 6 CUMBRES DE AMURLANIAKEA (CLIC PARA FILTRAR)</span>
+          <span id="activeDomainTag">ALL (100)</span>
+        </div>
+        <div class="canvas-wrapper">
+          <canvas id="koraCanvas"></canvas>
+        </div>
+        <div class="canvas-telemetry">
+          <span id="telemetryText" data-i18n="telemetryDefault">Haz clic sobre cualquiera de las 6 cumbres científicas en el mapa para filtrar sus repositorios reales.</span>
+          <button type="button" id="resetFilterBtn" class="pill-btn" data-i18n="btnReset">Ver Todos (100)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tarjetas de Selección Rápida por Disciplina Real -->
+    <section class="disciplines-strip" id="disciplinesStrip"></section>
+
+    <!-- Catálogo Visual de los 100 Repositorios Reales -->
+    <section id="catalog">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="catalogTitle">Laboratorios Visuales, Atlas y Herramientas (100 Repositorios)</h2>
+          <p data-i18n="catalogSub">Cada tarjeta refleja exactamente el nombre del repositorio, su descripción oficial en GitHub, sus topics reales, su fecha de actualización y su enlace directo a GitHub Pages, Streamlit, Netlify, Zenodo DOI o arXiv.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="controls-row">
+          <div class="filter-pills" id="statusPills">
+            <button type="button" class="pill-btn active" data-status="all" id="pillAll">Todos (100)</button>
+            <button type="button" class="pill-btn" data-status="pages" id="pillPages">GitHub Pages (37)</button>
+            <button type="button" class="pill-btn" data-status="external" id="pillExt">Apps / Docs / Artículos (7)</button>
+            <button type="button" class="pill-btn" data-status="doi" id="pillDoi">Zenodo DOI / arXiv (2)</button>
+            <button type="button" class="pill-btn" data-status="engine" id="pillEngine">Motores / CLI / Core (54)</button>
+          </div>
+
+          <div class="right-tools">
+            <select id="sortSelect" class="sort-select" aria-label="Ordenar repositorios">
+              <option value="recent" data-i18n="sortRecent">Recientes primero</option>
+              <option value="alpha" data-i18n="sortAlpha">Alfabético (A-Z)</option>
+              <option value="liveFirst" data-i18n="sortLive">Con Demo Web primero</option>
+            </select>
+
+            <div class="search-box">
+              <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Filtrar por nombre, topic (ej. mcp, agpl, hodgkin) o texto...">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="repos-grid" id="reposGrid"></div>
+    </section>
+
+    <!-- Índice Tabular Completo de Auditoría GitHub -->
+    <section id="audit-matrix" class="matrix-section">
+      <div class="section-head" style="margin-bottom: 0.5rem;">
+        <div>
+          <h2 data-i18n="matrixTitle">Índice Técnico Completo — github.com/amurlaniakea</h2>
+          <p data-i18n="matrixSub">Inventario verificado de los 100 repositorios públicos con acceso directo al código fuente, marca temporal y despliegue activo.</p>
+        </div>
+        <a href="https://github.com/amurlaniakea?tab=repositories" target="_blank" rel="noopener noreferrer" class="icon-btn">
+          github.com/amurlaniakea ↗
+        </a>
+      </div>
+
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th data-i18n="thRepo">Repositorio</th>
+            <th data-i18n="thDisc">Disciplina</th>
+            <th data-i18n="thDesc">Descripción Oficial</th>
+            <th data-i18n="thDate">Actualizado</th>
+            <th data-i18n="thLinks">Despliegue</th>
+          </tr>
+        </thead>
+        <tbody id="auditTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Pie de Página Obligatorio -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div>© 2026 <strong>Pedro Sordo Martínez</strong> (<code>amurlaniakea</code>) · <span data-i18n="footerLicense">Licencia AGPL-3.0-or-later</span></div>
+        <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;" data-i18n="motto">
+          «Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/amurlaniakea/kora-amurlaniakea" target="_blank" rel="noopener noreferrer">
+          GitHub: amurlaniakea/kora-amurlaniakea
+        </a>
+        <a href="https://dev.to/magopredator" target="_blank" rel="noopener noreferrer" class="signature-link" title="Blog en Dev.to">
+          <span class="sig-mago">MagoPredator</span>
+          <span class="sig-spain">SPAIN</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    // =========================================================================
+    // 1. DICCIONARIO TRILINGÜE (ES / EN / FR)
+    // =========================================================================
+    const I18N = {
+      es: {
+        motto: "«Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»",
+        subtitle: "Campamento Base en la Montaña de la Ciencia",
+        navCatalog: "Catálogo (100 Repos)",
+        navMatrix: "Índice Completo GitHub",
+        themeLight: "Modo Claro",
+        themeDark: "Modo Oscuro",
+        heroKicker: "AGPL-3.0-or-later · Ciencia Verificable · 100 % Auténtico",
+        heroTitle: "Campamento Base en la <span>Montaña de la Ciencia</span>",
+        heroDesc: "Índice maestro verídico de los 100 repositorios open-source creados por Pedro Sordo Martínez (amurlaniakea / MagoPredator SPAIN). Explora simuladores científicos interactivos en GitHub Pages, aplicaciones astrofísicas en Streamlit, arquitectura de defensa para agentes IA, motores de química cuántica y publicaciones con DOI en Zenodo y arXiv.",
+        statRepos: "Repositorios Reales",
+        statDemos: "Pages / Apps / DOI",
+        statPeaks: "Cumbres Disciplinares",
+        statLangs: "Portal Trilingüe",
+        btnExplore: "Explorar los 100 Repositorios ↓",
+        btnArticle: "Artículo Campamento Base (Dev.to) ↗",
+        canvasTitle: "MAPA TOPOGRÁFICO · 6 CUMBRES DE AMURLANIAKEA (CLIC PARA FILTRAR)",
+        telemetryDefault: "Haz clic sobre cualquiera de las 6 cumbres científicas en el mapa para filtrar sus repositorios reales.",
+        btnReset: "Ver Todos (100)",
+        catalogTitle: "Laboratorios Visuales, Atlas y Herramientas (100 Repositorios)",
+        catalogSub: "Cada tarjeta refleja exactamente el nombre del repositorio, su descripción oficial en GitHub, sus topics reales, su fecha de actualización y su enlace directo a GitHub Pages, Streamlit, Netlify, Zenodo DOI o arXiv.",
+        stAll: "Todos",
+        stPages: "GitHub Pages",
+        stExt: "Apps / Docs / Artículos",
+        stDoi: "Zenodo DOI / arXiv",
+        stEngine: "Motores / CLI / Core",
+        sortRecent: "Recientes primero",
+        sortAlpha: "Alfabético (A-Z)",
+        sortLive: "Con Demo Web primero",
+        searchPlaceholder: "Filtrar por nombre, topic (ej. mcp, agpl, hodgkin) o texto...",
+        btnPages: "Abrir GitHub Pages ↗",
+        btnExternal: "Abrir Recurso Web ↗",
+        btnDoi: "Ver DOI / Paper ↗",
+        btnCode: "Código GitHub ↗",
+        badgePages: "GitHub Pages",
+        badgeExternal: "Web / App",
+        badgeDoi: "DOI / arXiv",
+        badgeCore: "Repo / Motor",
+        matrixTitle: "Índice Técnico Completo — github.com/amurlaniakea",
+        matrixSub: "Inventario verificado de los 100 repositorios públicos con acceso directo al código fuente, marca temporal y despliegue activo.",
+        thRepo: "Repositorio",
+        thDisc: "Disciplina",
+        thDesc: "Descripción Oficial",
+        thDate: "Actualizado",
+        thLinks: "Despliegue",
+        footerLicense: "Licencia AGPL-3.0-or-later",
+        noResults: "Ningún repositorio coincide con el filtro actual."
+      },
+      en: {
+        motto: "«Technosphere at the service of the Biosphere.» — «Peace Is The Way.»",
+        subtitle: "Base Camp for the Scientific Mountain",
+        navCatalog: "Catalog (100 Repos)",
+        navMatrix: "Full GitHub Index",
+        themeLight: "Light Mode",
+        themeDark: "Dark Mode",
+        heroKicker: "AGPL-3.0-or-later · Verifiable Science · 100% Authentic",
+        heroTitle: "Base Camp for the <span>Scientific Mountain</span>",
+        heroDesc: "Verified master index of all 100 open-source repositories created by Pedro Sordo Martínez (amurlaniakea / MagoPredator SPAIN). Explore interactive scientific simulators on GitHub Pages, Streamlit astrophysics apps, AI agent defense architecture, quantum chemistry engines, and Zenodo/arXiv publications.",
+        statRepos: "Real Repositories",
+        statDemos: "Pages / Apps / DOI",
+        statPeaks: "Scientific Peaks",
+        statLangs: "Trilingual Portal",
+        btnExplore: "Explore All 100 Repositories ↓",
+        btnArticle: "Base Camp Article (Dev.to) ↗",
+        canvasTitle: "TOPOGRAPHIC MAP · 6 AMURLANIAKEA PEAKS (CLICK TO FILTER)",
+        telemetryDefault: "Click any of the 6 scientific peaks on the map to filter its verified repositories.",
+        btnReset: "Show All (100)",
+        catalogTitle: "Visual Laboratories, Atlases & Toolkits (100 Repositories)",
+        catalogSub: "Every card reflects the exact repository name, official GitHub description, verified topics, update timestamp, and direct link to GitHub Pages, Streamlit, Netlify, Zenodo DOI, or arXiv.",
+        stAll: "All",
+        stPages: "GitHub Pages",
+        stExt: "Apps / Docs / Articles",
+        stDoi: "Zenodo DOI / arXiv",
+        stEngine: "Engines / CLI / Core",
+        sortRecent: "Most recent first",
+        sortAlpha: "Alphabetical (A-Z)",
+        sortLive: "Live Web Demos first",
+        searchPlaceholder: "Filter by name, topic (e.g. mcp, agpl, hodgkin) or text...",
+        btnPages: "Open GitHub Pages ↗",
+        btnExternal: "Open Web Resource ↗",
+        btnDoi: "View DOI / Paper ↗",
+        btnCode: "GitHub Code ↗",
+        badgePages: "GitHub Pages",
+        badgeExternal: "Web / App",
+        badgeDoi: "DOI / arXiv",
+        badgeCore: "Repo / Engine",
+        matrixTitle: "Complete Technical Index — github.com/amurlaniakea",
+        matrixSub: "Verified inventory of all 100 public repositories with direct links to source code, timestamps, and live deployments.",
+        thRepo: "Repository",
+        thDisc: "Discipline",
+        thDesc: "Official Description",
+        thDate: "Updated",
+        thLinks: "Deployment",
+        footerLicense: "AGPL-3.0-or-later License",
+        noResults: "No repositories match your current filter."
+      },
+      fr: {
+        motto: "«Technosphère au service de la Biosphère.» — «La Paix Est Le Chemin.»",
+        subtitle: "Camp de Base sur la Montagne de la Science",
+        navCatalog: "Catalogue (100 Dépôts)",
+        navMatrix: "Index Complet GitHub",
+        themeLight: "Mode Clair",
+        themeDark: "Mode Sombre",
+        heroKicker: "AGPL-3.0-or-later · Science Vérifiable · 100 % Authentique",
+        heroTitle: "Camp de Base sur la <span>Montagne de la Science</span>",
+        heroDesc: "Index maître authentique des 100 dépôts open-source créés par Pedro Sordo Martínez (amurlaniakea / MagoPredator SPAIN). Explorez des simulateurs scientifiques interactifs sur GitHub Pages, des applications astrophysiques Streamlit, la défense d'agents IA et des publications Zenodo/arXiv.",
+        statRepos: "Dépôts Réels",
+        statDemos: "Pages / Apps / DOI",
+        statPeaks: "Sommets Disciplinaires",
+        statLangs: "Portail Trilingue",
+        btnExplore: "Explorer les 100 Dépôts ↓",
+        btnArticle: "Article Camp de Base (Dev.to) ↗",
+        canvasTitle: "CARTE TOPOGRAPHIQUE · 6 SOMMETS AMURLANIAKEA (CLIQUEZ POUR FILTRER)",
+        telemetryDefault: "Cliquez sur l'un des 6 sommets scientifiques sur la carte pour filtrer ses dépôts réels.",
+        btnReset: "Tout Afficher (100)",
+        catalogTitle: "Laboratoires Visuels, Atlas et Outils (100 Dépôts)",
+        catalogSub: "Chaque carte affiche le nom exact du dépôt, sa description officielle GitHub, ses sujets réels, sa date de mise à jour et son lien direct vers GitHub Pages, Streamlit, Netlify, Zenodo DOI ou arXiv.",
+        stAll: "Tous",
+        stPages: "GitHub Pages",
+        stExt: "Apps / Docs / Articles",
+        stDoi: "DOI Zenodo / arXiv",
+        stEngine: "Moteurs / CLI / Core",
+        sortRecent: "Plus récents d'abord",
+        sortAlpha: "Alphabétique (A-Z)",
+        sortLive: "Démos Web d'abord",
+        searchPlaceholder: "Filtrer par nom, sujet (ex. mcp, agpl, hodgkin) ou texte...",
+        btnPages: "Ouvrir GitHub Pages ↗",
+        btnExternal: "Ouvrir Ressource Web ↗",
+        btnDoi: "Voir DOI / Article ↗",
+        btnCode: "Code GitHub ↗",
+        badgePages: "GitHub Pages",
+        badgeExternal: "Web / App",
+        badgeDoi: "DOI / arXiv",
+        badgeCore: "Dépôt / Moteur",
+        matrixTitle: "Index Technique Complet — github.com/amurlaniakea",
+        matrixSub: "Inventaire vérifié des 100 dépôts publics avec accès direct au code source, horodatage et déploiements actifs.",
+        thRepo: "Dépôt",
+        thDisc: "Discipline",
+        thDesc: "Description Officielle",
+        thDate: "Mis à jour",
+        thLinks: "Déploiement",
+        footerLicense: "Licence AGPL-3.0-or-later",
+        noResults: "Aucun dépôt ne correspond au filtre actuel."
+      }
+    };
+
+    const DISCIPLINES = {
+      security: {
+        color: "#f43f5e",
+        es: "DefSecOps, Seguridad IA y Gobernanza",
+        en: "DefSecOps, AI Security & Governance",
+        fr: "DefSecOps, Sécurité IA & Gouvernance"
+      },
+      biomed: {
+        color: "#10b981",
+        es: "Fisiología, Medicina y Bioinformática",
+        en: "Physiology, Medicine & Bioinformatics",
+        fr: "Physiologie, Médecine & Bioinformatique"
+      },
+      physics: {
+        color: "#38bdf8",
+        es: "Física Cuántica, Materia y Relatividad",
+        en: "Quantum Physics, Matter & Relativity",
+        fr: "Physique Quantique, Matière & Relativité"
+      },
+      math: {
+        color: "#a855f7",
+        es: "Matemáticas, Fractales, Caos y Estadística",
+        en: "Math, Fractals, Chaos & Statistics",
+        fr: "Maths, Fractales, Chaos & Statistiques"
+      },
+      cosmos: {
+        color: "#818cf8",
+        es: "Astrofísica, Clima y Tiempo Profundo",
+        en: "Astrophysics, Climate & Deep Time",
+        fr: "Astrophysique, Climat & Temps Profond"
+      },
+      harmonic: {
+        color: "#f59e0b",
+        es: "Orden Sincrónico, Música y Ecosistema",
+        en: "Synchronic Order, Music & Ecosystem",
+        fr: "Ordre Synchronique, Musique & Écosystème"
+      }
+    };
+
+    // =========================================================================
+    // 2. LOS 100 REPOSITORIOS EXACTOS DE repos_reales.json (SIN INVENCIONES)
+    // =========================================================================
+    const RAW_REPOS_JSON = [
+      {"description":"Zero-dependency defensive toolkit against autonomous offensive agents (ARTEX-class): leaked passwords, exposed secrets, attack detection in logs, decoys and time footprint. ES/EN/FR.","homepageUrl":"https://amurlaniakea.github.io/autopentest-shield/","isFork":false,"name":"autopentest-shield","repositoryTopics":[{"name":"github-pages"},{"name":"opsec"},{"name":"osint-defense"},{"name":"privacy"},{"name":"zero-dependency"},{"name":"ai-agents"},{"name":"canary-tokens"},{"name":"defensive-security"},{"name":"k-anonymity"},{"name":"log-analysis"},{"name":"secret-scanning"}],"updatedAt":"2026-12-12T13:31:28Z"},
+      {"description":"Interactive, sourced atlas of cosmic and Earth history (es/en/fr): geological time, mass extinctions, Holocene and humankind.","homepageUrl":"https://amurlaniakea.github.io/deeptime-atlas/","isFork":false,"name":"deeptime-atlas","repositoryTopics":[{"name":"cosmology"},{"name":"data-visualization"},{"name":"earth-history"},{"name":"education"},{"name":"geology"},{"name":"i18n"},{"name":"open-science"},{"name":"typescript"}],"updatedAt":"2026-11-26T13:18:17Z"},
+      {"description":"Interactive 0-deps human eye lab: Canvas 2D anatomy, refractive optics, and visual pathology filters (ES/EN/FR).","homepageUrl":"https://amurlaniakea.github.io/OcularLab/","isFork":false,"name":"OcularLab","repositoryTopics":[{"name":"agpl-3-0"},{"name":"anatomy"},{"name":"canvas-2d"},{"name":"educational-tool"},{"name":"github-pages"},{"name":"ophthalmology"},{"name":"optics"},{"name":"optometry"},{"name":"refraction"},{"name":"trilingual"},{"name":"vanilla-js"},{"name":"vision-science"},{"name":"zero-dependencies"},{"name":"human-eye"}],"updatedAt":"2026-12-12T01:47:27Z"},
+      {"description":"Trilingual (ES/FR/EN) zero-dependency lab for Mandelbrot, Julia & Tricorn fractals with IEEE 754 precision telemetry.","homepageUrl":"https://amurlaniakea.github.io/fraktal-complexmap-lab/","isFork":false,"name":"fraktal-complexmap-lab","repositoryTopics":[{"name":"agpl-3-0"},{"name":"complex-dynamics"},{"name":"education"},{"name":"fractals"},{"name":"html5-canvas"},{"name":"julia-set"},{"name":"mandelbrot"},{"name":"dynamical-systems"},{"name":"ieee-754"},{"name":"trilingual"},{"name":"zero-dependencies"},{"name":"visual-mathematics"}],"updatedAt":"2026-12-12T01:42:19Z"},
+      {"description":"Atomic orbitals with verifiable rigor: exact hydrogen, atoms 1-36, biomedical ions and small molecules (incl. spin density), checked against Hartree-Fock. Orbitales atómicos con rigor verificable.","homepageUrl":"","isFork":false,"name":"orbitae","repositoryTopics":[{"name":"atomic-orbitals"},{"name":"education"},{"name":"hydrogen-atom"},{"name":"python"},{"name":"quantum-chemistry"},{"name":"scientific-computing"},{"name":"scipy"},{"name":"hartree-fock"},{"name":"molecular-orbitals"},{"name":"pyscf"},{"name":"spin-density"},{"name":"webgl"}],"updatedAt":"2026-11-14T15:45:28Z"},
+      {"description":"Interactive nephron filtration and Starling forces simulator (Pgc, Pbs, Pigc, Pibs, Kf, GFR) in vanilla JS/HTML/CSS · MagoPredator SPAIN","homepageUrl":"https://amurlaniakea.github.io/nephron-filter-lab/","isFork":false,"name":"nephron-filter-lab","repositoryTopics":[{"name":"gfr"},{"name":"github-pages"},{"name":"glomerular-filtration"},{"name":"renal-physiology"},{"name":"vanilla-js"},{"name":"starling-forces"},{"name":"agpl"}],"updatedAt":"2026-12-10T01:46:33Z"},
+      {"description":"Zero-dependency trilingual (ES/EN/FR) HTML5 Canvas simulator for mitochondrial bioenergetics: Krebs cycle, ETC (Complexes I-IV) & ATP synthase.","homepageUrl":"https://amurlaniakea.github.io/Krebs-ETC-Bioenergetics-Lab/","isFork":false,"name":"Krebs-ETC-Bioenergetics-Lab","repositoryTopics":[{"name":"agpl-3-0"},{"name":"bioenergetics"},{"name":"canvas-simulation"},{"name":"educational-tool"},{"name":"electron-transport-chain"},{"name":"mitochondria"},{"name":"trilingual"},{"name":"krebs-cycle"},{"name":"html5-canvas"}],"updatedAt":"2026-12-10T20:27:42Z"},
+      {"description":"Portal educativo interactivo de paleontologia con visores 3D (Three.js), cronologia (Chart.js) y mapamundi de yacimientos (Leaflet)","homepageUrl":"https://amurlaniakea.github.io/dinochron/","isFork":false,"name":"dinochron","repositoryTopics":[{"name":"agpl-3-0"},{"name":"chartjs"},{"name":"dinosaurs"},{"name":"educational-simulation"},{"name":"github-pages"},{"name":"leaflet"},{"name":"paleontology"},{"name":"threejs"}],"updatedAt":"2026-12-09T19:49:18Z"},
+      {"description":"Simulador interactivo del Diagrama de Wiggers y ciclo cardíaco en tiempo real","homepageUrl":"https://amurlaniakea.github.io/cardio-wiggers-viz/","isFork":false,"name":"cardio-wiggers-viz","repositoryTopics":[{"name":"cardiology"},{"name":"javascript"},{"name":"medical-education"},{"name":"physiology"},{"name":"simulation"},{"name":"wiggers-diagram"},{"name":"agpl"}],"updatedAt":"2026-12-06T02:21:54Z"},
+      {"description":"Simulador interactivo de mecánica respiratoria para docencia: compliance, resistencia, presiones pleural y alveolar, lazos P-V y F-V, ley de Boyle. ES/EN/FR, sin dependencias.","homepageUrl":"https://amurlaniakea.github.io/Pulmonary-Ventilation-Simulator/","isFork":false,"name":"Pulmonary-Ventilation-Simulator","repositoryTopics":[{"name":"education"},{"name":"javascript"},{"name":"mechanical-ventilation"},{"name":"medical-education"},{"name":"physiology"},{"name":"pulmonary"},{"name":"respiratory-mechanics"},{"name":"simulation"},{"name":"svg"},{"name":"zero-dependencies"}],"updatedAt":"2026-12-09T03:21:15Z"},
+      {"description":"Interactive RK4 chaos and strange attractors lab (Lorenz, Rossler, Rikitake, Hindmarsh-Rose) with Lyapunov exponents in ES/FR/EN.","homepageUrl":"https://amurlaniakea.github.io/Strange-Attractors-Lab/","isFork":false,"name":"Strange-Attractors-Lab","repositoryTopics":[{"name":"chaos-theory"},{"name":"dynamical-systems"},{"name":"lyapunov-exponent"},{"name":"runge-kutta"},{"name":"strange-attractors"}],"updatedAt":"2026-12-09T02:23:29Z"},
+      {"description":"Interactive 0-deps renal physiology and clinical pharmacology lab (RAAS, Poiseuille hemodynamics, GFR autoregulation, ES/FR/EN, CSV/JSON export)","homepageUrl":"https://amurlaniakea.github.io/RAAS-Renal-Hemodynamics-Lab/","isFork":false,"name":"RAAS-Renal-Hemodynamics-Lab","repositoryTopics":[{"name":"nephrology"},{"name":"pharmacology"},{"name":"physiology"},{"name":"simulation"},{"name":"zero-dependency"},{"name":"clinical-pharmacology"},{"name":"gfr"},{"name":"poiseuille"},{"name":"raas"},{"name":"renal-physiology"}],"updatedAt":"2026-12-09T00:16:47Z"},
+      {"description":"Sistema de votación anónima con integridad criptográfica para gobernanza cívica municipal. ----- (PAN-RAP Planet Assembly Network - Red Asamblearia Planetaria) ","homepageUrl":"https://doi.org/10.5281/zenodo.24978528","isFork":false,"name":"pan-rap-municipio","repositoryTopics":[{"name":"blind-signatures"},{"name":"cryptography"},{"name":"hmac"},{"name":"schnorr-signatures"},{"name":"secp256k1"},{"name":"zero-knowledge"}],"updatedAt":"2026-12-08T15:11:54Z"},
+      {"description":"Educational cellular automata sandbox simulating innate immune response, cytokine gradients, and chemotaxis (ES/EN/FR, 0-deps).","homepageUrl":"https://amurlaniakea.github.io/Immune-War-Sandbox/","isFork":false,"name":"Immune-War-Sandbox","repositoryTopics":[{"name":"agpl-3-0"},{"name":"canvas"},{"name":"cellular-automata"},{"name":"chemotaxis"},{"name":"education"},{"name":"github-pages"},{"name":"immunology"}],"updatedAt":"2026-12-08T00:22:46Z"},
+      {"description":"Interactive trilingual (ES/FR/EN) Hodgkin-Huxley action potential, voltage-gated ion channels and 3Na+/2K+ pump simulator in zero-dependency vanilla HTML/CSS/JS.","homepageUrl":"https://amurlaniakea.github.io/Membrane-Transport-Lab/","isFork":false,"name":"Membrane-Transport-Lab","repositoryTopics":[{"name":"action-potential"},{"name":"hodgkin-huxley"},{"name":"ion-channels"},{"name":"neuroscience-education"},{"name":"vanilla-js"}],"updatedAt":"2026-12-08T00:15:16Z"},
+      {"description":"Trilingual (ES/EN/FR) 2D Multi-Canvas clinical anatomy atlas for medicine, nursing, and university teaching (zero dependencies, AGPL-3.0-or-later).","homepageUrl":"https://amurlaniakea.github.io/human-anatomy-viewer/","isFork":false,"name":"human-anatomy-viewer","repositoryTopics":[{"name":"anatomy"},{"name":"canvas-2d"},{"name":"education"},{"name":"medical-education"},{"name":"nursing"},{"name":"trilingual"},{"name":"agpl-3-0"},{"name":"anatomy-atlas"},{"name":"human-anatomy"},{"name":"nursing-education"}],"updatedAt":"2026-12-06T20:51:57Z"},
+      {"description":"ζ La Conjetura de Riemann: laboratorio visual trilingüe ES/EN/FR, 9 módulos interactivos y cero dependencias (HTML/CSS/JS). Riemann Hypothesis visual lab · Laboratoire visuel de l'hypothèse de Riemann. AGPL-3.0-or-later.","homepageUrl":"https://amurlaniakea.github.io/riemann-conjetura/","isFork":false,"name":"riemann-conjetura","repositoryTopics":[{"name":"educational"},{"name":"github-pages"},{"name":"number-theory"},{"name":"prime-numbers"},{"name":"riemann-hypothesis"},{"name":"trilingual"},{"name":"visualization"},{"name":"zeta-function"},{"name":"critical-line"},{"name":"explicit-formula"},{"name":"gue"},{"name":"hardy-z-function"},{"name":"random-matrix-theory"},{"name":"math-education"},{"name":"vanilla-javascript"},{"name":"zero-dependencies"},{"name":"agpl-3"},{"name":"open-science"},{"name":"euler-product"},{"name":"mertens-function"}],"updatedAt":"2026-12-07T15:15:32Z"},
+      {"description":"Interactive trilingual educational lab on the Riemann Hypothesis, critical strip, zeta spirals, and prime distribution.","homepageUrl":"","isFork":false,"name":"mapping-riemann","repositoryTopics":[{"name":"educational-simulation"},{"name":"mathematics"},{"name":"number-theory"},{"name":"riemann-hypothesis"},{"name":"vanilla-js"},{"name":"zeta-function"}],"updatedAt":"2026-12-07T14:05:04Z"},
+      {"description":"The 260 postulates of Dynamics of Time (13:20, Kin 1-260) ","homepageUrl":"https://amurlaniakea.github.io/synchronic-order-core/","isFork":false,"name":"synchronic-order-core","repositoryTopics":[{"name":"education"},{"name":"github-pages"},{"name":"trilingual"},{"name":"zero-dependencies"},{"name":"dynamics-of-time"}],"updatedAt":"2026-12-07T02:31:12Z"},
+      {"description":"Fundación para la Ley del Tiempo — documento y recurso HTML publicado en GitHub Pages.","homepageUrl":"https://amurlaniakea.github.io/leydeltiempo/","isFork":false,"name":"leydeltiempo","repositoryTopics":[{"name":"github-pages"},{"name":"html5"},{"name":"ley-del-tiempo"},{"name":"sincronario-galactico"}],"updatedAt":"2026-12-07T01:52:23Z"},
+      {"description":"Estudio académico y biomecánico trilingüe (ES/EN/FR) sobre Yoga y Kama Sutra","homepageUrl":"https://amurlaniakea.github.io/soma-and-asana-study/","isFork":false,"name":"soma-and-asana-study","repositoryTopics":[{"name":"anatomy"},{"name":"biomechanics"},{"name":"education"},{"name":"multilingual"},{"name":"yoga"},{"name":"kama-sutra"}],"updatedAt":"2026-12-06T15:25:03Z"},
+      {"description":"Educational 2D Landau-de Gennes nematic tensor Q topological defect simulator (ES/FR/EN)","homepageUrl":"https://amurlaniakea.github.io/duda-unified-field-model/","isFork":false,"name":"duda-unified-field-model","repositoryTopics":[{"name":"landau-de-gennes"},{"name":"liquid-crystals"},{"name":"topological-defects"},{"name":"nematic-tensor"},{"name":"agpl"},{"name":"educational-simulation"},{"name":"javascript"}],"updatedAt":"2026-12-06T04:09:27Z"},
+      {"description":"Atlas didáctico (ES/EN/FR) de la matemática del programa LdGS de J. Duda: defectos topológicos, spin 1/2","homepageUrl":"https://amurlaniakea.github.io/ldgs-atlas/","isFork":false,"name":"ldgs-atlas","repositoryTopics":[{"name":"education"},{"name":"liquid-crystals"},{"name":"physics-education"},{"name":"topological-defects"}],"updatedAt":"2026-12-06T14:50:17Z"},
+      {"description":"Simulador visual trilingüe (ES/EN/FR) de farmacocinética de 1 y 2 compartimentos para docencia en Enfermería y Farmacología.","homepageUrl":"https://amurlaniakea.github.io/Pharmacokinetics-Compartment-Lab/","isFork":false,"name":"Pharmacokinetics-Compartment-Lab","repositoryTopics":[{"name":"clinical-practice"},{"name":"nursing-education"},{"name":"pharmacokinetics"},{"name":"pharmacology"},{"name":"canvas-simulation"},{"name":"zero-dependencies"}],"updatedAt":"2026-12-05T14:40:21Z"},
+      {"description":"Laboratorio interactivo de geodésicas en el Disco de Poincaré (0-deps)","homepageUrl":"https://amurlaniakea.github.io/poincare-lab/","isFork":false,"name":"poincare-lab","repositoryTopics":[{"name":"ads-cft"},{"name":"canvas"},{"name":"education"},{"name":"hyperbolic-geometry"},{"name":"poincare-disk"},{"name":"zero-dependencies"}],"updatedAt":"2026-12-05T02:57:12Z"},
+      {"description":"Simulador 2D de la ecuación de Gross-Pitaevskii (split-step FFT), sin dependencias, ES/EN/FR","homepageUrl":"https://amurlaniakea.github.io/gross-pitaevskii-lab/","isFork":false,"name":"gross-pitaevskii-lab","repositoryTopics":[{"name":"bose-einstein-condensate"},{"name":"education"},{"name":"gross-pitaevskii"},{"name":"javascript"},{"name":"quantum-physics"},{"name":"split-step-fourier"}],"updatedAt":"2026-12-04T22:00:42Z"},
+      {"description":"Interactive educational audiovisual web lab exploring The Secret Pattern of Music (6-pointed star of 12 spiral chromatic hexagons, Greek modes & Web Audio API) — ES/EN/FR","homepageUrl":"https://amurlaniakea.github.io/star-music-lab/","isFork":false,"name":"star-music-lab","repositoryTopics":[{"name":"educational"},{"name":"geometry"},{"name":"hexagram"},{"name":"music-theory"},{"name":"vanilla-js"},{"name":"web-audio-api"},{"name":"secret-pattern-of-music"}],"updatedAt":"2026-12-04T20:34:48Z"},
+      {"description":"Bose-Einstein Condensation and Superfluidity Educational Laboratory","homepageUrl":"https://amurlaniakea.github.io/bose-einstein-lab/","isFork":false,"name":"bose-einstein-lab","repositoryTopics":[{"name":"bose-einstein"},{"name":"opensource"},{"name":"physics"},{"name":"quantum-mechanics"},{"name":"science"},{"name":"zero-dependencies"}],"updatedAt":"2026-12-03T01:46:49Z"},
+      {"description":"Laboratorio didáctico 0-deps de Navier-Stokes 2D: túnel de viento digital y vórtices de Von Kármán","homepageUrl":"https://amurlaniakea.github.io/navier-stokes-lab/","isFork":false,"name":"navier-stokes-lab","repositoryTopics":[{"name":"cfd"},{"name":"education"},{"name":"fluid-dynamics"},{"name":"javascript"},{"name":"navier-stokes"},{"name":"physics-simulation"},{"name":"zero-dependencies"}],"updatedAt":"2026-12-10T20:19:28Z"},
+      {"description":"Simulador didactico 2D de plegamiento de proteinas (ES/EN/FR) con energia termodinamica, geodesicas neon y cero dependencias.","homepageUrl":"https://amurlaniakea.github.io/Protein-Folding-Toy/","isFork":false,"name":"Protein-Folding-Toy","repositoryTopics":[{"name":"agpl-3-0"},{"name":"biophysics"},{"name":"education"},{"name":"github-pages"},{"name":"protein-folding"},{"name":"thermodynamics"},{"name":"vanilla-js"}],"updatedAt":"2026-12-04T01:27:53Z"},
+      {"description":"Interactive osmosis and IV fluid therapy simulator (ES/EN/FR) with dark mode for nursing and emergency medicine.","homepageUrl":"https://amurlaniakea.github.io/Fluid-Compartment-Sim/","isFork":false,"name":"Fluid-Compartment-Sim","repositoryTopics":[{"name":"emergency-medicine"},{"name":"github-pages"},{"name":"nursing"},{"name":"osmosis"},{"name":"iv-fluids"},{"name":"fluid-therapy"}],"updatedAt":"2026-12-03T04:37:18Z"},
+      {"description":"Interactive Michaelis-Menten enzyme kinetics simulator (ES/FR/EN) - Zero dependencies","homepageUrl":"https://amurlaniakea.github.io/Enzyme-Lab/","isFork":false,"name":"Enzyme-Lab","repositoryTopics":[{"name":"biochemistry"},{"name":"education"},{"name":"enzyme-kinetics"},{"name":"html5-canvas"},{"name":"michaelis-menten"},{"name":"simulation"},{"name":"trilingual"},{"name":"vanilla-javascript"},{"name":"zero-dependencies"}],"updatedAt":"2026-12-03T12:48:18Z"},
+      {"description":"Simulador fisiológico trilingüe de equilibrio ácido-base con diagrama de Davenport. Cero dependencias externas, ciencia verificable y licencia AGPL-3.0.","homepageUrl":"https://amurlaniakea.github.io/Acid-Base-Buffer-Lab/","isFork":false,"name":"Acid-Base-Buffer-Lab","repositoryTopics":[{"name":"agpl-3-0"},{"name":"biosfera"},{"name":"trilingual"},{"name":"zero-dependencies"},{"name":"acid-base-balance"},{"name":"davenport-diagram"},{"name":"physiology-simulator"},{"name":"verifiable-science"}],"updatedAt":"2026-12-03T00:33:09Z"},
+      {"description":"Laboratorio interactivo de morfogénesis y sistemas fuera del equilibrio basado en un solucionador numérico por diferencias finitas en 2D del modelo de reacción-difusión de Gray-Scott, construido con 0 dependencias externas (HTML5, CSS3 nativo y JavaScript plano).","homepageUrl":"https://amurlaniakea.github.io/Emergence-Automata-Lab/","isFork":false,"name":"Emergence-Automata-Lab","repositoryTopics":null,"updatedAt":"2026-11-30T15:14:13Z"},
+      {"description":"Laboratorio interactivo de morfogénesis: reacción-difusión de Gray-Scott 2D, sin dependencias (ES/EN/FR)","homepageUrl":"https://amurlaniakea.github.io/morfogenesis-lab/","isFork":false,"name":"morfogenesis-lab","repositoryTopics":[{"name":"education"},{"name":"gray-scott"},{"name":"morphogenesis"},{"name":"reaction-diffusion"},{"name":"turing-patterns"}],"updatedAt":"2026-11-30T04:50:00Z"},
+      {"description":"Laboratorio interactivo de radiación del cuerpo negro de Max Planck (1900) — simulador cuántico vs catástrofe ultravioleta, doble rendija, efecto fotoeléctrico. ES/EN/FR. AGPL-3.0-or-later.","homepageUrl":"https://amurlaniakea.github.io/planck-blackbody-lab/","isFork":false,"name":"planck-blackbody-lab","repositoryTopics":[{"name":"agpl"},{"name":"blackbody-radiation"},{"name":"education"},{"name":"github-pages"},{"name":"interactive-simulation"},{"name":"physics"},{"name":"planck-law"},{"name":"quantum-mechanics"}],"updatedAt":"2026-11-30T00:59:03Z"},
+      {"description":"Static, deterministic attack-path auditing for LLM agents: builds an audit knowledge graph from Python agent code, ranks entry→critical-operation paths, exports SARIF + an offline HTML dashboard. No LLM, no network. Inspired by AgentLens (arXiv:2611.34380).","homepageUrl":"","isFork":false,"name":"agentpath","repositoryTopics":[{"name":"ia-agentes"},{"name":"llm-agents"},{"name":"agent-security"},{"name":"ai-agent-security"},{"name":"ai-security"},{"name":"appsec"},{"name":"attack-path"},{"name":"cwe"},{"name":"devsecops"},{"name":"knowledge-graph"},{"name":"llm-security"},{"name":"python"},{"name":"sarif"},{"name":"security-audit"},{"name":"static-analysis"},{"name":"vulnerability-analysis"}],"updatedAt":"2026-11-29T18:32:03Z"},
+      {"description":"Interactive Bloch sphere and 2-qubit density matrix visualizer (0 dependencies) exploring purity, von Neumann entropy, and CHSH Bell inequalities.","homepageUrl":"https://amurlaniakea.github.io/qubit-geometric-lab/","isFork":false,"name":"qubit-geometric-lab","repositoryTopics":[{"name":"bloch-sphere"},{"name":"agpl"},{"name":"physics"},{"name":"quantum-computing"},{"name":"visualization"}],"updatedAt":"2026-11-30T01:04:58Z"},
+      {"description":"Simulador interactivo de juguete AdS/CFT en el disco de Poincaré (0 dependencias) con geodésicas hiperbólicas y proyección UV/IR en la frontera.","homepageUrl":"https://amurlaniakea.github.io/ads-boundary-lab/","isFork":false,"name":"ads-boundary-lab","repositoryTopics":[{"name":"ads-cft"},{"name":"agpl"},{"name":"physics"},{"name":"poincare-disk"},{"name":"visualization"},{"name":"holographic-principle"},{"name":"hyperbolic-geometry"},{"name":"physics-simulation"},{"name":"zero-dependencies"},{"name":"zero-dependency"},{"name":"html5-canvas"}],"updatedAt":"2026-11-29T02:44:08Z"},
+      {"description":"Interactive nuclear physics visualization: radioactive decay chains, N vs Z nuclide chart & FastAPI backend ready for ENSDF/EXFOR. Visualización educativa de física nuclear: cadenas de decaimiento radiactivo, carta interactiva de núclidos (N vs Z). Serie Orbitae/Phasemap.","homepageUrl":"https://amurlaniakea.github.io/nuclear-viz/","isFork":false,"name":"nuclear-viz","repositoryTopics":[{"name":"education"},{"name":"ensdf"},{"name":"exfor"},{"name":"fastapi"},{"name":"javascript"},{"name":"nuclear-physics"},{"name":"open-science"},{"name":"physics-education"},{"name":"python"},{"name":"radioactive-decay"},{"name":"scientific-computing"},{"name":"visualization"},{"name":"nuclide-chart"},{"name":"agpl"}],"updatedAt":"2026-11-27T00:25:15Z"},
+      {"description":"Interactive bilingual (EN/ES) open-science lab for ESA's Euclid Space Telescope DR1. Features an advanced FITS image processing dashboard, source detection, aperture photometry, catalog explorer, and data export (CSV/FITS). Built with Python, Astropy, and Streamlit.","homepageUrl":"https://euclid-lab.streamlit.app/","isFork":false,"name":"euclid-lab","repositoryTopics":[{"name":"astronomy"},{"name":"astrophysics"},{"name":"data-visualization"},{"name":"open-science-project"},{"name":"open-source"},{"name":"photometry"},{"name":"pyhon"},{"name":"python-science"},{"name":"reproducible-research"},{"name":"source-detection"},{"name":"euclid-telescope"},{"name":"fits-images"}],"updatedAt":"2026-11-26T13:18:19Z"},
+      {"description":"Zero-dependency interactive Earth day/night terminator visualization.","homepageUrl":"","isFork":false,"name":"terminator-lab","repositoryTopics":[{"name":"agpl"},{"name":"astronomy"},{"name":"canvas"},{"name":"education"},{"name":"javascript"},{"name":"visualization"}],"updatedAt":"2026-11-26T13:18:24Z"},
+      {"description":"Laboratorio visual e interactivo de ondas gravitacionales. Procesamiento de datos reales de LIGO (GW150914), filtro adaptado Post-Newtoniano y sonificación.","homepageUrl":"https://amurlaniakea.github.io/gw-viz-old/","isFork":false,"name":"gw-viz-old","repositoryTopics":[{"name":"astrophysics"},{"name":"black-holes"},{"name":"data-analysis"},{"name":"gravitational-waves"},{"name":"interactive-visualizations"},{"name":"ligo"},{"name":"matched-filter"},{"name":"open-science"},{"name":"physics-simulation"},{"name":"signal-processing"},{"name":"sonification"},{"name":"spectrogram"}],"updatedAt":"2026-11-21T18:23:03Z"},
+      {"description":"Laboratorio interactivo de física de ondas y mecánica cuántica con TypeScript puro y Canvas 2D. Simulaciones en tiempo real de difracción y Schrödinger 1D.","homepageUrl":"https://amurlaniakea.github.io/wave-lab/","isFork":false,"name":"wave-lab","repositoryTopics":[{"name":"canvas2d"},{"name":"diffraction"},{"name":"education"},{"name":"interactive-learning"},{"name":"numerical-methods"},{"name":"physics-simulation"},{"name":"quantum-mechanics"},{"name":"quantum-physics"},{"name":"react19"},{"name":"schrodinger-equation"},{"name":"tailwind-css"},{"name":"typescript"},{"name":"vite"},{"name":"wave-interference"},{"name":"zero-dependencies"}],"updatedAt":"2026-11-21T01:53:45Z"},
+      {"description":"Interactive statistical physics visualizations for education: Ising model Monte Carlo with Jupyter widgets and web demo","homepageUrl":"https://amurlaniakea.github.io/statphys-viz/","isFork":false,"name":"statphys-viz","repositoryTopics":[{"name":"agpl"},{"name":"computational-physics"},{"name":"ising-model"},{"name":"jupyter-widgets"},{"name":"metropolis-algorithm"},{"name":"monte-carlo-simulation"},{"name":"numba"},{"name":"open-science"},{"name":"phase-transitions"},{"name":"physics-education"},{"name":"statistical-physics"},{"name":"wolff-algorithm"}],"updatedAt":"2026-11-20T22:35:18Z"},
+      {"description":"Educational gravitational wave analysis toolkit: LIGO/Virgo data processing, excess-power and 2PN matched filter. Herramienta didáctica de ondas gravitacionales. Herramienta en Python para el análisis de datos de LIGO/Virgo: blanqueado, cálculo de exceso de potencia y filtro adaptado (2PN TaylorF2).","homepageUrl":"https://amurlaniakea.github.io/gw-viz/","isFork":false,"name":"gw-viz","repositoryTopics":[{"name":"astrophysics"},{"name":"data-analysis"},{"name":"education"},{"name":"gravitational-waves"},{"name":"gwosc"},{"name":"ligo"},{"name":"open-science"},{"name":"physics-education"},{"name":"scientific-computing"},{"name":"virgo"}],"updatedAt":"2026-11-20T22:42:07Z"},
+      {"description":"Mapa de fases de sistemas caóticos deterministas: RK4 en Python puro, Lyapunov, SVG con hash SHA-256 y demo web","homepageUrl":"","isFork":false,"name":"chaosmap","repositoryTopics":null,"updatedAt":"2026-11-19T22:01:32Z"},
+      {"description":"Zero-dependency lab for projecting, slicing and visually encoding 6D/11D and Calabi–Yau-like geometric objects onto 2D planes. Educational, reproducible, AGPL-3.0-or-later. Not a physics simulator.","homepageUrl":"https://dev.to/magopredator/calabi-yau-projection-lab-ramas-de-la-quintica-y-metricas-aproximadas-5e5n","isFork":false,"name":"calabi-yau-projection-lab","repositoryTopics":[{"name":"calabi-yau"},{"name":"education"},{"name":"geometry"},{"name":"grassmannian"},{"name":"higher-dimensional"},{"name":"linear-algebra"},{"name":"manifold"},{"name":"mathematics"},{"name":"open-science"},{"name":"open-science-project"},{"name":"projection"},{"name":"python"},{"name":"reproducibility"},{"name":"science-communication"},{"name":"slice"},{"name":"topology"},{"name":"visualization"},{"name":"zero-dependency"},{"name":"fermat-curve"}],"updatedAt":"2026-11-17T18:29:54Z"},
+      {"description":"Fractales. Fractales de Ensueño. Mundos de belleza inimaginables e infinita.","homepageUrl":"https://amurlaniakea.github.io/fractal/","isFork":false,"name":"fractal","repositoryTopics":[{"name":"chaos-theory"},{"name":"creative-coding"},{"name":"fractals"},{"name":"generative-art-tool"},{"name":"julia-set"},{"name":"machine-learning"},{"name":"machine-learning-algorithms"},{"name":"magopredator"},{"name":"mandelbrot-fractal"},{"name":"mathematics-education"},{"name":"fractals-art"},{"name":"phoenix-fractal"}],"updatedAt":"2026-11-16T00:06:09Z"},
+      {"description":"Profile README · Verifiable Scientific Computing & AI Agent Security (@magopredator)","homepageUrl":"https://dev.to/magopredator","isFork":false,"name":"amurlaniakea","repositoryTopics":[{"name":"ai-safety"},{"name":"ai-security"},{"name":"ciberseguridad"},{"name":"computational-physics"},{"name":"llm-security"},{"name":"machine-learning"},{"name":"multi-agent-systems"},{"name":"open-science"},{"name":"opensource"},{"name":"quantum-chemistry"},{"name":"scientific-computing"},{"name":"thermodynamics"},{"name":"amurlaniakea"},{"name":"magopredator"},{"name":"magopredator-spain"}],"updatedAt":"2026-11-14T21:33:15Z"},
+      {"description":"Diagramas de fase verificables: solucion regular, Redlich-Kister e IAPWS. Nucleo stdlib + visor Canvas 0-deps. Serie Orbitae/Relmap/Phasemap.","homepageUrl":"https://amurlaniakea.github.io/phasemap/","isFork":false,"name":"phasemap","repositoryTopics":[{"name":"calphad"},{"name":"gibbs"},{"name":"iapws"},{"name":"materials-science"},{"name":"phase-diagrams"},{"name":"python"},{"name":"thermodynamics"},{"name":"eutectic"}],"updatedAt":"2026-11-14T22:32:44Z"},
+      {"description":"Auditoría ejecutable de las ecuaciones de R. J. Cergneux (Tiempo Cuántico y túnel Josephson) contra la física estándar","homepageUrl":"","isFork":false,"name":"cergneux-audit-demo","repositoryTopics":[{"name":"cosmology"},{"name":"education"},{"name":"josephson-junction"},{"name":"physics"},{"name":"python"},{"name":"quantum-mechanics"},{"name":"verification"}],"updatedAt":"2026-11-10T10:56:02Z"},
+      {"description":"Simulador interactivo 3D de relatividad general en el Sistema Solar. Calcula geodésicas, retraso de Shapiro y dilatación temporal con propagación Monte Carlo. Incluye guías pedagógicas.","homepageUrl":"https://dev.to/magopredator/relmap-v010-navegacion-relativista-y-mapa-del-espacio-tiempo-con-python-k74","isFork":false,"name":"relmap","repositoryTopics":[{"name":"astrophysics"},{"name":"general-relativity"},{"name":"gravity-simulation"},{"name":"monte-carlo"},{"name":"python-science"},{"name":"geodesica"},{"name":"physics-education"}],"updatedAt":"2026-11-07T20:11:37Z"},
+      {"description":"Navegación relativista y mapa del espacio-tiempo (experimental)-(didáctico) — Curvatura Solar.","homepageUrl":"","isFork":false,"name":"relmapdemo","repositoryTopics":[{"name":"agpl"},{"name":"astronomy"},{"name":"python"},{"name":"spacetime"},{"name":"relativistic-navigation"}],"updatedAt":"2026-11-06T18:46:14Z"},
+      {"description":"Tecnósfera Al Servicio De La Biósfera.","homepageUrl":"","isFork":false,"name":"la-orden-del-fenix","repositoryTopics":[{"name":"agpl"},{"name":"blog"},{"name":"eleventy"},{"name":"giscus"},{"name":"netlify"},{"name":"static-site"}],"updatedAt":"2026-11-01T02:16:06Z"},
+      {"description":"Arquitectura híbrida: Hermes como Director de Orquesta + micro-tripulaciones CrewAI en Docker aislado + Agent Fixer Stage como gateway de seguridad","homepageUrl":"","isFork":false,"name":"hermes-crew-hybrid","repositoryTopics":[{"name":"ai-security"},{"name":"crewai"},{"name":"docker"},{"name":"litellm"},{"name":"multi-agent"},{"name":"ollama"},{"name":"orchestration"},{"name":"python"}],"updatedAt":"2026-10-31T08:33:56Z"},
+      {"description":"Modelo geométrico de desarrollo de conchas espirales (David M. Raup, 1961-1966). AGPL-3.0-or-later.","homepageUrl":"","isFork":false,"name":"raup-shell-model","repositoryTopics":[{"name":"agpl"},{"name":"geometric-model"},{"name":"python"},{"name":"shell-coiling"},{"name":"geometry"},{"name":"morphospace"},{"name":"paleontology"}],"updatedAt":"2026-10-31T00:58:08Z"},
+      {"description":"Universal 3D force-directed graph generator and pipeline for raw tabular datasets. Turn any CSV/JSON into an interactive, zero-config network analytics dashboard using Python and WebGL.","homepageUrl":"","isFork":false,"name":"graphnexus-core","repositoryTopics":[{"name":"3d-visualization"},{"name":"analytics-dashboard"},{"name":"data-science"},{"name":"dataset-explorer"},{"name":"graph-theory"},{"name":"network-analysis"},{"name":"pipeline"},{"name":"python"},{"name":"webgl"},{"name":"sovereignty-map"}],"updatedAt":"2026-10-27T07:13:12Z"},
+      {"description":"Native R package implementing T-HAL-MLE (Targeted Highly Adaptive Lasso Minimum Loss Estimation) for continuous dose-response curves. 100% R base, zero external dependencies.","homepageUrl":"","isFork":false,"name":"t-hal-mle-native","repositoryTopics":[{"name":"agpl"},{"name":"dose-response"},{"name":"r"},{"name":"r-package"},{"name":"hal-mle"}],"updatedAt":"2026-10-20T14:39:36Z"},
+      {"description":"Experimental T-HAL-MLE R package (AGPL-3.0-or-later)","homepageUrl":"","isFork":false,"name":"thalmle","repositoryTopics":[{"name":"advanced-machine-learning"},{"name":"agentic-ai"},{"name":"ai-alignment"},{"name":"ai-safety"},{"name":"data-science"},{"name":"explainable-ai"},{"name":"highly-adaptive-lasso"},{"name":"lasso-regression"},{"name":"loss-function-optimization"},{"name":"machine-learning"},{"name":"mathematical-optimization"},{"name":"nonparametric-estimation"},{"name":"semiparametric-statistics"},{"name":"statistical-inference"},{"name":"statistical-inference-for-data-science"},{"name":"verified-evidence"}],"updatedAt":"2026-10-22T04:49:13Z"},
+      {"description":"Defensive agent harness enforcing non-LLM baseline eligibility for microtasks (shell, memory, tools). Replicates arXiv:2610.00025 gap (0/16 SLM pass rate) with adversarial testing.","homepageUrl":"","isFork":false,"name":"Microtask_Eligibility_Harness","repositoryTopics":[{"name":"agent-harness"},{"name":"slm"},{"name":"ai-safety"},{"name":"microtask-eligibility"},{"name":"defensive-ai"}],"updatedAt":"2026-10-25T21:47:50Z"},
+      {"description":"Tecnósfera Al Servicio De La Biósfera.","homepageUrl":"https://magopredator.netlify.app/","isFork":false,"name":"MagoPredator","repositoryTopics":[{"name":"ai-agents"},{"name":"cibersecurity"},{"name":"devops"},{"name":"devsecops-best-practices"}],"updatedAt":"2026-10-21T16:24:54Z"},
+      {"description":"Deterministic adversarial evaluation framework for LLM agents. Generates behavioral jailbreak scenarios and measures robustness against execution hallucination.","homepageUrl":"","isFork":false,"name":"agent-proving-ground","repositoryTopics":[{"name":"adversarial-ml"},{"name":"agent-benchmarking"},{"name":"ai-safety"},{"name":"cybersecurity"},{"name":"jailbreak-detection"},{"name":"llm-evaluation"},{"name":"python"},{"name":"red-teaming"}],"updatedAt":"2026-10-25T21:47:45Z"},
+      {"description":"Active defense interceptor and policy engine for Multi-Agent Systems (MAS). Detects and blocks prompt injection propagation between autonomous AI agents.","homepageUrl":"","isFork":false,"name":"mas-sentinel","repositoryTopics":[{"name":"agent-safety"},{"name":"ai-security"},{"name":"cybersecurity"},{"name":"llm-agents"},{"name":"multi-agent-systems"},{"name":"owasp"},{"name":"prompt-injection"},{"name":"python"}],"updatedAt":"2026-10-25T21:47:43Z"},
+      {"description":"Unified open-source framework for defending RAG systems against data poisoning, InceptionRAG, and MIA using semantic anomaly detection.","homepageUrl":"","isFork":false,"name":"rag-fortress","repositoryTopics":[{"name":"ai-safety"},{"name":"cybersecurity"},{"name":"data-poisoning"},{"name":"llm-security"},{"name":"machine-learning"},{"name":"python"},{"name":"rag-security"},{"name":"inceptionrag"},{"name":"langchain"},{"name":"llamaindex-workflow"},{"name":"vector-database"}],"updatedAt":"2026-10-25T21:47:39Z"},
+      {"description":"Visor del desarrollo de pandemia epidemiológica (SIR/SEIR) con calibración real de datos COVID-19 2020-2026, visualización interactiva global (mapamundi) y flujo de auditoría verificado.","homepageUrl":"","isFork":false,"name":"pathogen-forecast","repositoryTopics":[{"name":"covid19"},{"name":"data-science"},{"name":"epidemiology"},{"name":"public-health"},{"name":"sirmodel"}],"updatedAt":"2026-10-18T14:59:31Z"},
+      {"description":"Verify LLM tools results before agents claims success. Deterministic evidence contracts, zero runtime dependencies.","homepageUrl":"","isFork":false,"name":"tool-evidence-guard","repositoryTopics":[{"name":"ai-agent"},{"name":"hallucination-detection"},{"name":"python"},{"name":"tools-used"},{"name":"verification"},{"name":"llms"}],"updatedAt":"2026-09-17T02:43:50Z"},
+      {"description":"Auditoría defensiva de riesgo de traducibilidad para dumps de embeddings (MLP supervisado, métricas vec2vec)","homepageUrl":"","isFork":false,"name":"embedwatch","repositoryTopics":[{"name":"cli-tool"},{"name":"embeddings"},{"name":"python"},{"name":"security-audit"}],"updatedAt":"2026-10-25T21:47:31Z"},
+      {"description":"Detect and neutralize Unicode concealment codepoints in MCP tool metadata (covert-channel control). AGPL-3.0-or-later.","homepageUrl":"","isFork":false,"name":"mcp-tool-sanitizer","repositoryTopics":[{"name":"agent-security"},{"name":"llm-security"},{"name":"mcp"},{"name":"model-context-protocol"},{"name":"prompt-injection"},{"name":"python"},{"name":"security-tools"},{"name":"unicode-security"}],"updatedAt":"2026-09-05T17:13:51Z"},
+      {"description":"Guardian en tiempo de fetch para agentes autonomos: defensa estructural contra inyeccion de prompts en contenido web.","homepageUrl":"https://github.com/amurlaniakea/fetch-sentinel","isFork":false,"name":"fetch-sentinel","repositoryTopics":[{"name":"agent-security"},{"name":"agpl"},{"name":"llm"},{"name":"prompt-injection"},{"name":"security"},{"name":"web-fetch"}],"updatedAt":"2026-09-06T18:40:38Z"},
+      {"description":"External witness for autonomous multi-agent AI systems: signed readiness seal, choke-point capture, and PROV-DM causal graphs for post-incident reconstruction","homepageUrl":"","isFork":false,"name":"agent-trace-witness","repositoryTopics":[{"name":"ai-safety"},{"name":"dfir"},{"name":"forensics"},{"name":"hansard"},{"name":"llm-agents"},{"name":"mcp"},{"name":"prov-dm"},{"name":"provenance"},{"name":"python"},{"name":"w3c-prov"},{"name":"agent-dfir"},{"name":"attribution-laundering"},{"name":"dfir-of-agents"}],"updatedAt":"2026-09-30T07:55:31Z"},
+      {"description":"Open admission layer for LLM agent harnesses: forbidden-path quarantine + cross-iteration escalation monitor. v0.1 heuristic, not full IFC.","homepageUrl":"","isFork":false,"name":"agent-harness-defense","repositoryTopics":[{"name":"agentic-ai-security"},{"name":"agpl"},{"name":"ai-agent-harness"},{"name":"information-flow-control"},{"name":"llm-agent-security"},{"name":"prompt-injection"}],"updatedAt":"2026-08-29T18:08:31Z"},
+      {"description":"Escáner de corpus RAG antes de la ingestión: detecta documentos poison (semantic mimicry, entity-swap, visual poison) y los marca/quarantina antes de chunk+embed. AGPL-3.0-or-later","homepageUrl":"","isFork":false,"name":"rag-sanitizer","repositoryTopics":[{"name":"agpl"},{"name":"corpus"},{"name":"ingestion"},{"name":"llm-security"},{"name":"poisoning"},{"name":"python"},{"name":"rag"},{"name":"security-audit"}],"updatedAt":"2026-10-02T03:19:46Z"},
+      {"description":"Defense shield for the Agent2Agent (A2A) protocol: SSRF-guarded push webhooks, per-operation capability tokens, signed Agent Card verification and covert-collusion detection. AGPL-3.0.","homepageUrl":"","isFork":false,"name":"a2a-core-defense","repositoryTopics":[{"name":"a2a"},{"name":"agent-security"},{"name":"agent2agent"},{"name":"ai-security"},{"name":"ap2"},{"name":"llm-security"},{"name":"multi-agent"},{"name":"python"},{"name":"security-tooling"},{"name":"ssrf"}],"updatedAt":"2026-08-27T21:38:26Z"},
+      {"description":"weightwatch: detector black-box de backdoors en modelos open-weight fine-tuneados. GAP verificado 2026-08-27 (0/0/1 repos vs 75 papers arXiv:2608.11348). AGPL-3.0-or-later.","homepageUrl":"https://arxiv.org/abs/2608.11348","isFork":false,"name":"weightwatch","repositoryTopics":[{"name":"agpl"},{"name":"ai-safety"},{"name":"backdoor-detection"},{"name":"llm-security"},{"name":"model-supply-chain"},{"name":"python"}],"updatedAt":"2026-10-16T12:37:23Z"},
+      {"description":"Open Source Civil Defense (OSCD) — Hub de inteligencia y lecciones aprendidas para desarrolladores atacados. Privacidad absoluta, enfoque forense, comunidad.","homepageUrl":"","isFork":false,"name":"open-source-civil-defense","repositoryTopics":null,"updatedAt":"2026-08-25T10:47:08Z"},{"description":"Scope evaluation for AI agents: 3 go/no-go criteria (sub-objective, resource, transitive support) with fail-safe 'no anchor = never allow'. Base layer for adi-shield/wallet-guard/goal-anchor.","homepageUrl":"","isFork":false,"name":"scope-lib","repositoryTopics":[{"name":"agent-governance"},{"name":"ai-agent-security"},{"name":"llm"},{"name":"prompt-injection"},{"name":"python"},{"name":"safety"}],"updatedAt":"2026-08-25T07:07:07Z"},{"description":"Unified monitor that correlates signals from adi-shield, wallet-guard and goal-anchor to catch attacks no single sensor sees (e.g. WebTrap). Deterministic, 0-LLM correlation engine.","homepageUrl":"","isFork":false,"name":"trajectory-sentinel","repositoryTopics":[{"name":"agent-governance"},{"name":"ai-agent-security"},{"name":"correlation"},{"name":"llm"},{"name":"monitoring"},{"name":"python"}],"updatedAt":"2026-08-24T20:55:15Z"},{"description":"Hook de despliegue que intercepta cada tool-call del agente y lo evalua contra los 5 sensores de defensa (scope-lib, adi-shield, wallet-guard, goal-anchor, trajectory-sentinel).","homepageUrl":"","isFork":false,"name":"agent-shield-runtime","repositoryTopics":[{"name":"agents"},{"name":"agpl"},{"name":"ai"},{"name":"python"},{"name":"security"}],"updatedAt":"2026-08-24T09:26:23Z"},{"description":"Continuous MCP Registry Drift Monitor with content-binding revalidation — closes the gap identified in arXiv:2608.00997","homepageUrl":"","isFork":false,"name":"mcp-drift-monitor","repositoryTopics":[{"name":"agentic-ai"},{"name":"drift-detection"},{"name":"mcp"},{"name":"model-context-protocol"},{"name":"python"},{"name":"security"}],"updatedAt":"2026-08-23T05:10:22Z"},{"description":"Auditor de ASR por topología de workspace para agentes de código — mide el Attack Success Rate de inyección indirecta según la modularidad (arXiv:2608.14876). AGPL-3.0-or-later.","homepageUrl":"","isFork":false,"name":"topowatch","repositoryTopics":[{"name":"agentic-coding"},{"name":"agpl"},{"name":"llm-security"},{"name":"prompt-injection"},{"name":"python"},{"name":"security-audit"}],"updatedAt":"2026-08-22T03:45:25Z"},{"description":"Auditoria de aislamiento de prompt cache en relays/gateways LLM multi-tenant. Veredicto por identidad real (no por etiqueta de celula), basado en el defense contract de arXiv:2608.17485 (KeyPooling). AGPL-3.0-or-later.","homepageUrl":"","isFork":false,"name":"keybound","repositoryTopics":[{"name":"agpl"},{"name":"ai-safety"},{"name":"arxiv"},{"name":"llm"},{"name":"multi-tenant"},{"name":"prompt-cache"},{"name":"security"}],"updatedAt":"2026-08-21T23:00:55Z"},{"description":"Read-only cross-session memory exfiltration guard for multi-tenant LLM agents. Sensor: observes, compares, alerts - never blocks or modifies memory.","homepageUrl":"","isFork":false,"name":"cross-session-memory-guard","repositoryTopics":[{"name":"agent-security"},{"name":"agpl"},{"name":"ai-agents"},{"name":"cli-tool"},{"name":"llm-security"},{"name":"memory"},{"name":"python"}],"updatedAt":"2026-08-18T00:22:17Z"},{"description":"A lightweight, defense-in-depth SecOps daemon for Linux/WSL that monitors processes and network traffic, provides plain-language threat explanations, and executes opt-in automated containment via an MCP agent bridge.","homepageUrl":"https://github.com/amurlaniakea/centinela","isFork":false,"name":"centinela","repositoryTopics":[{"name":"ciberseguridad"},{"name":"mcp-server"},{"name":"secops"},{"name":"threat-containment"},{"name":"wsl-security"}],"updatedAt":"2026-08-17T05:02:59Z"},{"description":"Read-only sensor that detects MCP tool-poisoning / rug-pull attacks:  alerts when a trusted tool's schema or description changes silently.","homepageUrl":"","isFork":false,"name":"mcp-schema-sentinel","repositoryTopics":[{"name":"agent-security"},{"name":"ciberseguridad"},{"name":"mcp"},{"name":"mcp-security"},{"name":"prompt-injection"},{"name":"tool-poisoning"},{"name":"mcp-server"},{"name":"model-context-protocol"}],"updatedAt":"2026-09-30T07:55:30Z"},{"description":"Herramienta que dado un repo, genera automaticamente el mapa de subsystems, tests, workflows. Muy practico,aplicable a cualquier coding agent y logras un ahorro de más del 95% en tokens por cada interacción inicial, haciendo que tus consultas con LLMs sean muchísimo más baratas, rápidas y precisas.","homepageUrl":"","isFork":false,"name":"repomapper","repositoryTopics":[{"name":"agents"},{"name":"agpl"},{"name":"documentation"},{"name":"python"},{"name":"repository-analysis"}],"updatedAt":"2026-08-15T03:54:01Z"},{"description":"Un sensor read-only que detecta reconocimiento de formato/contexto de evaluación en las activaciones de modelos de lenguaje","homepageUrl":"","isFork":false,"name":"eval-awareness-sentinel","repositoryTopics":[{"name":"agpl"},{"name":"ai-safety"},{"name":"eval-awareness"},{"name":"language-models"},{"name":"machine-learning"},{"name":"nlp"}],"updatedAt":"2026-08-14T21:57:46Z"},{"description":"Mapa de isla de calor urbana (UHI) e indice de vulnerabilidad termica (HVI) para municipios, con datos 100% abiertos (Landsat LST + OpenStreetMap + censo). AGPL-3.0.","homepageUrl":"","isFork":false,"name":"heatriskmap","repositoryTopics":[{"name":"climate-adaptation"},{"name":"gis"},{"name":"land-surface-temperature"},{"name":"open-data"},{"name":"public-health"},{"name":"urban-heat-island"}],"updatedAt":"2026-08-12T03:27:15Z"},{"description":"Capa de confianza calibrada (ECE/conformal/UQ) para pronósticos de inundación de modelos hidrológicos OSS — para municipios y protección civil","homepageUrl":"https://github.com/amurlaniakea/flood-confidence","isFork":false,"name":"flood-confidence","repositoryTopics":[{"name":"calibration"},{"name":"climate-resilience"},{"name":"conformal-prediction"},{"name":"ece"},{"name":"flood-forecasting"},{"name":"flood-risk"},{"name":"hydrology"},{"name":"open-source"},{"name":"public-safety"},{"name":"uncertainty-quantification"}],"updatedAt":"2026-08-18T07:39:18Z"},{"description":"Evaluator Bias Propagation Framework","homepageUrl":"","isFork":false,"name":"contagion-networks","repositoryTopics":null,"updatedAt":"2026-08-11T23:47:41Z"},{"description":"Diagnostic Framework for LLM Vulnerability Detection.","homepageUrl":"","isFork":false,"name":"cwe-trace","repositoryTopics":[{"name":"ai-evaluation"},{"name":"cwe"},{"name":"llm-security"},{"name":"python"},{"name":"security"},{"name":"vulnerability-detection"}],"updatedAt":"2026-08-11T23:43:12Z"},{"description":"Sovereign Execution Broker — certificate-bound authority for agent command execution","homepageUrl":"","isFork":false,"name":"seblight","repositoryTopics":[{"name":"agent-security"},{"name":"ai-security"},{"name":"python"},{"name":"security"},{"name":"command-authorization"},{"name":"sovereign-execution"},{"name":"agpl"}],"updatedAt":"2026-08-11T23:26:12Z"},{"description":"Training-free LLM guardrail framework based on internal representations","homepageUrl":"","isFork":false,"name":"activation-guard","repositoryTopics":[{"name":"agpl"},{"name":"ai-safety"},{"name":"guardrails"},{"name":"llm-security"},{"name":"machine-learning"},{"name":"python"}],"updatedAt":"2026-08-11T22:26:35Z"},{"description":"Lightweight output verification for multi-agent AI workflows","homepageUrl":"","isFork":false,"name":"agent-fixer-stage","repositoryTopics":[{"name":"ai-security"},{"name":"llm-security"},{"name":"multi-agent"},{"name":"output-verification"},{"name":"prompt-injection"},{"name":"python"},{"name":"agpl"}],"updatedAt":"2026-11-23T23:41:45Z"},{"description":"Local arXiv paper monitor with keyword-based watchlist. Fetches, filters by categories/keywords, stores in SQLite, notifies on matches.","homepageUrl":"","isFork":false,"name":"arxiv-watcher","repositoryTopics":[{"name":"arxiv"},{"name":"arxiv-papers"},{"name":"cli"},{"name":"python"},{"name":"research"},{"name":"research-paper"},{"name":"paper-monitor"},{"name":"agpl"}],"updatedAt":"2026-08-11T22:12:26Z"},{"description":"🛡️ A professional security gateway for exposed AI endpoints. Features: Rate Limiting, PII Redaction, Prompt Injection Detection and OPA integration.","homepageUrl":"","isFork":false,"name":"ai-guard-gateway","repositoryTopics":[{"name":"ai-security"},{"name":"cybersecurity"},{"name":"fastapi"},{"name":"llm-gateway"},{"name":"open-policy-agent"},{"name":"pii-redaction"},{"name":"prometheus"},{"name":"prompt-injection"},{"name":"agpl"}],"updatedAt":"2026-08-11T22:01:07Z"},{"description":"GitHub Repository Evaluator — React/TypeScript app for evaluating GitHub repositories with dependency scoring, issue tracking, and PDF report generation. Exported from Google AI Studio.","homepageUrl":"","isFork":false,"name":"github-repo-evaluator","repositoryTopics":null,"updatedAt":"2026-10-23T13:03:55Z"},{"description":"Este sencillo programa usa un diccionario de biodescodificación donde, al consultarle por un síntoma, arroja el posible conflicto emocional que causa el padecimiento, siempre según el texto de la fuente consultada.","homepageUrl":"https://www.dmdesign.com.ar/silencios/tantioferta/Ahorcado/guerrieri/Biodescodificacion.pdf","isFork":false,"name":"bio-mapping-engine","repositoryTopics":[{"name":"biodescodificacion"}],"updatedAt":"2026-08-11T21:29:15Z"},{"description":"A post-hoc calibration layer for molecular docking poses. Estimates calibrated P(RMSD < 2A) and computes Expected Calibration Error (ECE) to filter decoys in drug discovery.","homepageUrl":"","isFork":false,"name":"dock-confidence","repositoryTopics":[{"name":"bioinformatics"},{"name":"computational-biology"},{"name":"drug-discovery"},{"name":"ece"},{"name":"molecular-docking"},{"name":"open-source"},{"name":"rdkit"},{"name":"docking-calibration"}],"updatedAt":"2026-08-11T21:11:44Z"},{"description":"CLI that applies the Clever Materials falsification test to materials-science ML datasets: detects confounding via a bibliographic fingerprint (year/author/journal leaking the target). Built on Jablonka 2026 (arXiv:2602.17730) + Huang&Cole / Nandy datasets (Scientific Data).","homepageUrl":"","isFork":false,"name":"materials-confounding-check","repositoryTopics":[{"name":"battery-materials"},{"name":"cli-tool"},{"name":"confounding"},{"name":"crossref"},{"name":"leakage-detection"},{"name":"machine-learning"},{"name":"materials-informatics"},{"name":"materials-science"},{"name":"perovskite"},{"name":"scikit-learn"},{"name":"tadf"},{"name":"clever-materials"},{"name":"mofsimplify"},{"name":"data-leakage"},{"name":"python"},{"name":"reproducibility"},{"name":"scientific-ml"},{"name":"bibliographic-fingerprint"},{"name":"falsification-test"}],"updatedAt":"2026-08-11T21:09:00Z"}
+    ];
+
+    // =========================================================================
+    // 3. CLASIFICADOR DETERMINISTA POR TOPICS Y DESCRIPCIÓN VERÍDICA
+    // =========================================================================
+    const DOMAIN_OVERRIDES = {
+      "autopentest-shield": "security",
+      "pan-rap-municipio": "security",
+      "open-source-civil-defense": "security",
+      "centinela": "security",
+      "repomapper": "security",
+      "OcularLab": "biomed",
+      "nephron-filter-lab": "biomed",
+      "Krebs-ETC-Bioenergetics-Lab": "biomed",
+      "cardio-wiggers-viz": "biomed",
+      "Pulmonary-Ventilation-Simulator": "biomed",
+      "RAAS-Renal-Hemodynamics-Lab": "biomed",
+      "Immune-War-Sandbox": "biomed",
+      "Membrane-Transport-Lab": "biomed",
+      "human-anatomy-viewer": "biomed",
+      "Pharmacokinetics-Compartment-Lab": "biomed",
+      "Protein-Folding-Toy": "biomed",
+      "Fluid-Compartment-Sim": "biomed",
+      "Enzyme-Lab": "biomed",
+      "Acid-Base-Buffer-Lab": "biomed",
+      "pathogen-forecast": "biomed",
+      "dock-confidence": "biomed",
+      "bio-mapping-engine": "biomed",
+      "orbitae": "physics",
+      "duda-unified-field-model": "physics",
+      "ldgs-atlas": "physics",
+      "gross-pitaevskii-lab": "physics",
+      "bose-einstein-lab": "physics",
+      "navier-stokes-lab": "physics",
+      "planck-blackbody-lab": "physics",
+      "qubit-geometric-lab": "physics",
+      "ads-boundary-lab": "physics",
+      "nuclear-viz": "physics",
+      "wave-lab": "physics",
+      "statphys-viz": "physics",
+      "phasemap": "physics",
+      "cergneux-audit-demo": "physics",
+      "relmap": "physics",
+      "relmapdemo": "physics",
+      "materials-confounding-check": "physics",
+      "fraktal-complexmap-lab": "math",
+      "Strange-Attractors-Lab": "math",
+      "riemann-conjetura": "math",
+      "mapping-riemann": "math",
+      "poincare-lab": "math",
+      "Emergence-Automata-Lab": "math",
+      "morfogenesis-lab": "math",
+      "chaosmap": "math",
+      "calabi-yau-projection-lab": "math",
+      "fractal": "math",
+      "raup-shell-model": "math",
+      "graphnexus-core": "math",
+      "t-hal-mle-native": "math",
+      "thalmle": "math",
+      "contagion-networks": "math",
+      "deeptime-atlas": "cosmos",
+      "dinochron": "cosmos",
+      "euclid-lab": "cosmos",
+      "terminator-lab": "cosmos",
+      "gw-viz-old": "cosmos",
+      "gw-viz": "cosmos",
+      "heatriskmap": "cosmos",
+      "flood-confidence": "cosmos",
+      "synchronic-order-core": "harmonic",
+      "leydeltiempo": "harmonic",
+      "soma-and-asana-study": "harmonic",
+      "star-music-lab": "harmonic",
+      "amurlaniakea": "harmonic",
+      "la-orden-del-fenix": "harmonic",
+      "MagoPredator": "harmonic",
+      "arxiv-watcher": "harmonic",
+      "github-repo-evaluator": "harmonic"
+    };
+
+    function classifyRepo(raw) {
+      const topics = Array.isArray(raw.repositoryTopics)
+        ? raw.repositoryTopics.map((t) => (typeof t === "string" ? t : t.name))
+        : [];
+      let domain = DOMAIN_OVERRIDES[raw.name] || "security";
+      if (!DOMAIN_OVERRIDES[raw.name]) {
+        const blob = (raw.name + " " + raw.description + " " + topics.join(" ")).toLowerCase();
+        if (/renal|nephron|ocular|anatomy|enzyme|protein|immun|cardio|pulmonary|dock|epidemiol|pharmac/.test(blob)) domain = "biomed";
+        else if (/quantum|planck|bose|navier|nuclear|relativ|ising|qubit|ads-cft|phase|materials/.test(blob)) domain = "physics";
+        else if (/riemann|fractal|chaos|attractor|poincare|calabi|morphogen|gray-scott|lasso|graph/.test(blob)) domain = "math";
+        else if (/astron|euclid|ligo|gravitational|paleont|dino|deeptime|flood|heat|terminator/.test(blob)) domain = "cosmos";
+      }
+      return {
+        name: raw.name,
+        description: raw.description || "",
+        homepageUrl: raw.homepageUrl || "",
+        updatedAt: raw.updatedAt || "",
+        topics,
+        domain
+      };
+    }
+
+    let REPOS = RAW_REPOS_JSON.map(classifyRepo);
+
+    // =========================================================================
+    // 4. ESTADO Y LÓGICA DE FILTRADO VERÍDICO
+    // =========================================================================
+    let currentLang = "es";
+    let currentDomain = "all";
+    let currentStatus = "all";
+    let currentSort = "recent";
+    let searchQuery = "";
+
+    const reposGrid = document.getElementById("reposGrid");
+    const disciplinesStrip = document.getElementById("disciplinesStrip");
+    const auditTableBody = document.getElementById("auditTableBody");
+    const statusPills = document.getElementById("statusPills");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const activeDomainTag = document.getElementById("activeDomainTag");
+    const telemetryText = document.getElementById("telemetryText");
+    const resetFilterBtn = document.getElementById("resetFilterBtn");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const jsonUploadInput = document.getElementById("jsonUploadInput");
+
+    function getDeployKind(repo) {
+      const url = (repo.homepageUrl || "").trim();
+      if (!url || url.startsWith("https://github.com/amurlaniakea/")) return "engine";
+      if (url.includes("doi.org") || url.includes("arxiv.org")) return "doi";
+      if (url.includes("amurlaniakea.github.io")) return "pages";
+      return "external";
+    }
+
+    function refreshCounters() {
+      const total = REPOS.length;
+      const pagesCount = REPOS.filter((r) => getDeployKind(r) === "pages").length;
+      const extCount = REPOS.filter((r) => getDeployKind(r) === "external").length;
+      const doiCount = REPOS.filter((r) => getDeployKind(r) === "doi").length;
+      const engineCount = REPOS.filter((r) => getDeployKind(r) === "engine").length;
+      const dict = I18N[currentLang];
+
+      document.getElementById("statTotalRepos").textContent = String(total);
+      document.getElementById("statLiveDemos").textContent = String(pagesCount + extCount + doiCount);
+      document.getElementById("pillAll").textContent = `${dict.stAll} (${total})`;
+      document.getElementById("pillPages").textContent = `${dict.stPages} (${pagesCount})`;
+      document.getElementById("pillExt").textContent = `${dict.stExt} (${extCount})`;
+      document.getElementById("pillDoi").textContent = `${dict.stDoi} (${doiCount})`;
+      document.getElementById("pillEngine").textContent = `${dict.stEngine} (${engineCount})`;
+      resetFilterBtn.textContent = `${dict.stAll} (${total})`;
+    }
+
+    function getFilteredRepos() {
+      const list = REPOS.filter((repo) => {
+        const matchesDomain = currentDomain === "all" || repo.domain === currentDomain;
+        const kind = getDeployKind(repo);
+        const matchesStatus = currentStatus === "all" || kind === currentStatus;
+
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return matchesDomain && matchesStatus;
+
+        const haystack = [
+          repo.name,
+          repo.description,
+          repo.homepageUrl,
+          repo.topics.join(" "),
+          DISCIPLINES[repo.domain][currentLang]
+        ].join(" ").toLowerCase();
+
+        return matchesDomain && matchesStatus && haystack.includes(q);
+      });
+
+      return list.sort((a, b) => {
+        if (currentSort === "alpha") return a.name.localeCompare(b.name);
+        if (currentSort === "liveFirst") {
+          const rankA = getDeployKind(a) === "engine" ? 1 : 0;
+          const rankB = getDeployKind(b) === "engine" ? 1 : 0;
+          if (rankA !== rankB) return rankA - rankB;
+        }
+        return (b.updatedAt || "").localeCompare(a.updatedAt || "");
+      });
+    }
+
+    function applyTranslations() {
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeLabel.textContent = isDark ? dict.themeLight : dict.themeDark;
+
+      refreshCounters();
+      renderDisciplineCards();
+      updateTelemetry();
+      renderRepos();
+      renderAuditTable();
+    }
+
+    function renderDisciplineCards() {
+      const keys = Object.keys(DISCIPLINES);
+      disciplinesStrip.innerHTML = keys.map((key) => {
+        const meta = DISCIPLINES[key];
+        const count = REPOS.filter((r) => r.domain === key).length;
+        const isActive = currentDomain === key;
+        return `
+          <button type="button" class="disc-card ${isActive ? "active" : ""}" data-disc="${key}">
+            <div class="disc-card-top">
+              <span class="disc-dot" style="background: ${meta.color};"></span>
+              <span class="disc-count">${count} repos</span>
+            </div>
+            <div class="disc-name">${meta[currentLang]}</div>
+          </button>
+        `;
+      }).join("");
+
+      disciplinesStrip.querySelectorAll(".disc-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const clicked = card.getAttribute("data-disc");
+          setDomainFilter(currentDomain === clicked ? "all" : clicked);
+        });
+      });
+    }
+
+    function updateTelemetry() {
+      const count = getFilteredRepos().length;
+      if (currentDomain === "all") {
+        activeDomainTag.textContent = `ALL (${count})`;
+        telemetryText.textContent = I18N[currentLang].telemetryDefault;
+      } else {
+        const meta = DISCIPLINES[currentDomain];
+        activeDomainTag.textContent = `${meta[currentLang].toUpperCase()} (${count})`;
+        telemetryText.textContent = `${meta[currentLang]} · ${count} repositorios verificados`;
+      }
+    }
+
+    function renderRepos() {
+      const filtered = getFilteredRepos();
+      const dict = I18N[currentLang];
+
+      if (filtered.length === 0) {
+        reposGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 2.2rem; color: var(--text-muted);">${dict.noResults}</div>`;
+        return;
+      }
+
+      reposGrid.innerHTML = filtered.map((repo) => {
+        const meta = DISCIPLINES[repo.domain];
+        const kind = getDeployKind(repo);
+        const githubUrl = `https://github.com/amurlaniakea/${repo.name}`;
+        const shortDate = repo.updatedAt ? repo.updatedAt.slice(0, 10) : "";
+
+        let deployBadgeHtml = `<span class="deploy-badge">${dict.badgeCore}</span>`;
+        let actionButtonsHtml = `<a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-code">${dict.btnCode}</a>`;
+
+        if (kind === "pages") {
+          deployBadgeHtml = `<span class="deploy-badge deploy-pages">${dict.badgePages}</span>`;
+          actionButtonsHtml = `
+            <a href="${repo.homepageUrl}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-demo">${dict.btnPages}</a>
+            <a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-code">${dict.btnCode}</a>
+          `;
+        } else if (kind === "external") {
+          deployBadgeHtml = `<span class="deploy-badge deploy-ext">${dict.badgeExternal}</span>`;
+          actionButtonsHtml = `
+            <a href="${repo.homepageUrl}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-demo">${dict.btnExternal}</a>
+            <a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-code">${dict.btnCode}</a>
+          `;
+        } else if (kind === "doi") {
+          deployBadgeHtml = `<span class="deploy-badge deploy-doi">${dict.badgeDoi}</span>`;
+          actionButtonsHtml = `
+            <a href="${repo.homepageUrl}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-doi">${dict.btnDoi}</a>
+            <a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-code">${dict.btnCode}</a>
+          `;
+        }
+
+        const topicsHtml = repo.topics.slice(0, 7).map((t) =>
+          `<button type="button" class="topic-chip" data-topic="${t}">#${t}</button>`
+        ).join("");
+
+        return `
+          <article class="repo-card">
+            <div>
+              <div class="card-top">
+                <span class="domain-badge dom-${repo.domain}">${meta[currentLang]}</span>
+                ${deployBadgeHtml}
+              </div>
+              <div class="repo-title-row">
+                <h3 class="repo-title">${repo.name}</h3>
+                <span class="repo-date">${shortDate}</span>
+              </div>
+              <p class="repo-desc">${repo.description}</p>
+              <div class="topics-wrap">${topicsHtml}</div>
+            </div>
+            <div class="card-actions ${kind === "engine" ? "single-col" : ""}">
+              ${actionButtonsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      reposGrid.querySelectorAll(".topic-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const topic = chip.getAttribute("data-topic");
+          searchInput.value = topic;
+          searchQuery = topic;
+          updateTelemetry();
+          renderRepos();
+        });
+      });
+    }
+
+    function renderAuditTable() {
+      const dict = I18N[currentLang];
+      const sortedAll = [...REPOS].sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+      auditTableBody.innerHTML = sortedAll.map((repo, idx) => {
+        const meta = DISCIPLINES[repo.domain];
+        const kind = getDeployKind(repo);
+        const githubUrl = `https://github.com/amurlaniakea/${repo.name}`;
+        const shortDate = repo.updatedAt ? repo.updatedAt.slice(0, 10) : "—";
+
+        let liveLink = `<span style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.74rem;">—</span>`;
+        if (kind === "pages") {
+          liveLink = `<a href="${repo.homepageUrl}" target="_blank" rel="noopener noreferrer" class="table-repo-link">${dict.badgePages} ↗</a>`;
+        } else if (kind === "external") {
+          liveLink = `<a href="${repo.homepageUrl}" target="_blank" rel="noopener noreferrer" class="table-repo-link" style="color: var(--accent-indigo);">${dict.badgeExternal} ↗</a>`;
+        } else if (kind === "doi") {
+          liveLink = `<a href="${repo.homepageUrl}" target="_blank" rel="noopener noreferrer" class="table-repo-link" style="color: var(--accent-amber);">${dict.badgeDoi} ↗</a>`;
+        }
+
+        return `
+          <tr>
+            <td style="font-family: var(--font-mono); color: var(--text-muted);">${String(idx + 1).padStart(3, "0")}</td>
+            <td><a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="table-repo-link">${repo.name}</a></td>
+            <td><span class="domain-badge dom-${repo.domain}">${meta[currentLang]}</span></td>
+            <td style="color: var(--text-secondary);">${repo.description}</td>
+            <td style="font-family: var(--font-mono); font-size: 0.74rem; white-space: nowrap; color: var(--text-muted);">${shortDate}</td>
+            <td style="white-space: nowrap;">${liveLink}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function setDomainFilter(domain) {
+      currentDomain = domain;
+      renderDisciplineCards();
+      updateTelemetry();
+      renderRepos();
+    }
+
+    // =========================================================================
+    // 5. EVENTOS DE INTERFAZ Y RECARGA DESDE JSON
+    // =========================================================================
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLang = btn.getAttribute("data-lang");
+        applyTranslations();
+      });
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      htmlEl.setAttribute("data-theme", nextTheme);
+      themeIcon.textContent = nextTheme === "dark" ? "☀️" : "🌙";
+      applyTranslations();
+    });
+
+    statusPills.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      statusPills.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentStatus = btn.getAttribute("data-status");
+      updateTelemetry();
+      renderRepos();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      currentSort = e.target.value;
+      renderRepos();
+    });
+
+    resetFilterBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      currentStatus = "all";
+      statusPills.querySelectorAll(".pill-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-status") === "all");
+      });
+      setDomainFilter("all");
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      updateTelemetry();
+      renderRepos();
+    });
+
+    jsonUploadInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(String(ev.target.result));
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            REPOS = parsed.map(classifyRepo);
+            applyTranslations();
+            telemetryText.textContent = `JSON sincronizado: ${REPOS.length} repositorios cargados.`;
+          }
+        } catch (_err) {
+          telemetryText.textContent = "Error leyendo el archivo JSON.";
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // =========================================================================
+    // 6. CANVAS 2D TOPOGRÁFICO INTERACTIVO (6 CUMBRES REALES)
+    // =========================================================================
+    const canvas = document.getElementById("koraCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const MOUNTAIN_PEAKS = [
+      { id: "security", nx: 0.50, ny: 0.17, radius: 14 },
+      { id: "physics",  nx: 0.25, ny: 0.34, radius: 13 },
+      { id: "biomed",   nx: 0.75, ny: 0.34, radius: 13 },
+      { id: "math",     nx: 0.20, ny: 0.62, radius: 12 },
+      { id: "harmonic", nx: 0.50, ny: 0.56, radius: 11 },
+      { id: "cosmos",   nx: 0.80, ny: 0.62, radius: 11 }
+    ];
+
+    const PEAK_EDGES = [
+      [0, 1], [0, 2], [0, 4],
+      [1, 3], [1, 4], [2, 4], [2, 5],
+      [3, 4], [4, 5]
+    ];
+
+    const STARS = Array.from({ length: 34 }, (_, i) => ({
+      x: ((i * 73) % 100) / 100,
+      y: ((i * 41) % 65) / 100,
+      r: (i % 3) * 0.5 + 0.7,
+      phase: i * 0.7
+    }));
+
+    let hoveredPeakId = null;
+    let timePhase = 0;
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawMountainTopology() {
+      const w = canvas.parentElement.clientWidth;
+      const h = canvas.parentElement.clientHeight;
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+      ctx.clearRect(0, 0, w, h);
+      timePhase += 0.022;
+
+      STARS.forEach((s) => {
+        const alpha = 0.24 + 0.35 * Math.sin(timePhase + s.phase);
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = isDark ? `rgba(186, 230, 253, ${alpha})` : `rgba(2, 132, 199, ${alpha * 0.7})`;
+        ctx.fill();
+      });
+
+      const ridges = [
+        { peakX: 0.50, peakY: 0.11, alpha: isDark ? 0.15 : 0.17, color: "#f43f5e" },
+        { peakX: 0.24, peakY: 0.28, alpha: isDark ? 0.11 : 0.13, color: "#38bdf8" },
+        { peakX: 0.76, peakY: 0.28, alpha: isDark ? 0.11 : 0.13, color: "#10b981" }
+      ];
+
+      ridges.forEach((r) => {
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        ctx.lineTo(w * r.peakX, h * r.peakY);
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fillStyle = r.color;
+        ctx.globalAlpha = r.alpha;
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      for (let level = 1; level <= 4; level++) {
+        const yBase = h * (0.24 + level * 0.15);
+        ctx.beginPath();
+        ctx.moveTo(0, yBase + 16);
+        ctx.quadraticCurveTo(w * 0.5, yBase - 36, w, yBase + 16);
+        ctx.strokeStyle = isDark ? "rgba(56, 189, 248, 0.11)" : "rgba(15, 23, 42, 0.09)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      PEAK_EDGES.forEach(([i, j]) => {
+        const a = MOUNTAIN_PEAKS[i];
+        const b = MOUNTAIN_PEAKS[j];
+        const isHighlighted = currentDomain === a.id || currentDomain === b.id;
+        ctx.beginPath();
+        ctx.moveTo(a.nx * w, a.ny * h);
+        ctx.lineTo(b.nx * w, b.ny * h);
+        ctx.strokeStyle = isHighlighted
+          ? "rgba(56, 189, 248, 0.65)"
+          : (isDark ? "rgba(148, 163, 184, 0.25)" : "rgba(51, 65, 85, 0.25)");
+        ctx.lineWidth = isHighlighted ? 2 : 1.25;
+        ctx.stroke();
+      });
+
+      MOUNTAIN_PEAKS.forEach((peak, idx) => {
+        const meta = DISCIPLINES[peak.id];
+        const count = REPOS.filter((r) => r.domain === peak.id).length;
+        const x = peak.nx * w;
+        const y = peak.ny * h + Math.sin(timePhase + idx * 0.9) * 2;
+        const isSelected = currentDomain === peak.id;
+        const isHovered = hoveredPeakId === peak.id;
+        const pulse = isSelected || isHovered ? 6 + Math.sin(timePhase * 2) * 2.2 : 2.5;
+
+        ctx.beginPath();
+        ctx.arc(x, y, peak.radius + pulse, 0, Math.PI * 2);
+        ctx.fillStyle = meta.color;
+        ctx.globalAlpha = isSelected || isHovered ? 0.34 : 0.16;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        ctx.beginPath();
+        ctx.arc(x, y, peak.radius, 0, Math.PI * 2);
+        ctx.fillStyle = meta.color;
+        ctx.fill();
+        ctx.lineWidth = isSelected ? 3 : 1.5;
+        ctx.strokeStyle = isDark ? "#ffffff" : "#0f172a";
+        ctx.stroke();
+
+        ctx.font = "800 10px ui-monospace, SFMono-Regular, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#04111e";
+        ctx.fillText(String(count), x, y);
+
+        ctx.textBaseline = "alphabetic";
+        ctx.font = "700 10px ui-monospace, SFMono-Regular, monospace";
+        ctx.fillStyle = isDark ? "#eaf0f9" : "#0f172a";
+        ctx.fillText(meta[currentLang], x, y + peak.radius + 14);
+      });
+
+      ctx.font = "700 11px ui-monospace, SFMono-Regular, monospace";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#10b981";
+      ctx.fillText(`▲ KORA BASE CAMP · ${REPOS.length} VERIFIED REPOSITORIES · AMURLANIAKEA`, w * 0.5, h - 10);
+
+      requestAnimationFrame(drawMountainTopology);
+    }
+
+    function getPeakAtPointer(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      for (const peak of MOUNTAIN_PEAKS) {
+        const cx = peak.nx * rect.width;
+        const cy = peak.ny * rect.height;
+        if (Math.hypot(px - cx, py - cy) <= peak.radius + 14) return peak;
+      }
+      return null;
+    }
+
+    canvas.addEventListener("mousemove", (e) => {
+      const hit = getPeakAtPointer(e.clientX, e.clientY);
+      hoveredPeakId = hit ? hit.id : null;
+      canvas.style.cursor = hit ? "pointer" : "default";
+    });
+
+    canvas.addEventListener("click", (e) => {
+      const hit = getPeakAtPointer(e.clientX, e.clientY);
+      if (hit) {
+        const nextDomain = currentDomain === hit.id ? "all" : hit.id;
+        setDomainFilter(nextDomain);
+      }
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+
+    window.onload = function () {
+      resizeCanvas();
+      applyTranslations();
+      drawMountainTopology();
+    };
+  </script>
+</body>
+</html>
