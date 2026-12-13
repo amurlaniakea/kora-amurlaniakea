@@ -21,3 +21,6 @@ Portail éducatif trilingue (**ES / EN / FR**) et répertoire vérifiable des d�
 
 - **Auteur / Author / Auteur:** Pedro Sordo Martínez (`amurlaniakea@gmail.com`)
 - **Licence / License / Licence:** `AGPL-3.0-or-later`
+
+## Vista previa / Preview / Aperçu
+![Kora-Amurlaniakea — Campamento Base en la Montaña de la Ciencia](assets/kora-preview.png)
